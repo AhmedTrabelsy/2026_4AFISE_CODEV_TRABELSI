@@ -1,4 +1,4 @@
-﻿# Skill: Compliance (Good Practices)
+# Skill: Compliance (Good Practices)
 
 ## Trigger
 Invoke after implementation and QA, before the final merge/push decision. Verifies that the work adheres to course documentation, PRD/ADRs, and repository standards.
@@ -43,6 +43,6 @@ Files: `PRD.md`, `docs/*`, `.opencode/*`, plus a cross-cutting review of all cha
 ## Example
 ```
 Input:  New crop variety added to simulation
-Output: Compliance report â€” ADR-009 (deep module) followed, no claude.md, SOLID respected
+Output: Compliance report ” ADR-009 (deep module) followed, no claude.md, SOLID respected
 Verify:  All checkboxes passed, QA and Lead notified
 ```

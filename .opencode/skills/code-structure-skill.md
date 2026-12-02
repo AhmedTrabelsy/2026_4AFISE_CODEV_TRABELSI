@@ -1,4 +1,4 @@
-﻿# Skill: Code Structure
+# Skill: Code Structure
 
 ## Trigger
 Invoke after Domain/Frontend Agent implements a feature and before QA Agent tests. Verifies file organization, layer boundaries, import rules, and centralized agent knowledge.
@@ -39,6 +39,6 @@ Files: `/src/` and repository root layout.
 ## Example
 ```
 Input:  New player action added to engine.ts
-Output: Structure report â€” layer boundaries respected, deep module interface maintained
+Output: Structure report ” layer boundaries respected, deep module interface maintained
 Verify:  All checkboxes passed, QA Agent notified
 ```

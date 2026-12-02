@@ -1,27 +1,27 @@
-﻿# .opencode â€” Agent Knowledge Base
+# .opencode — Agent Knowledge Base
 
 Everything about AI agents on this project lives in this folder.
 
 ```
 .opencode/
-â”œâ”€â”€ README.md                  # This file â€” index
-â”œâ”€â”€ AGENTS.md                  # Agent instructions (entry point)
-â”œâ”€â”€ agent-team.md              # Real agents, scopes, handoff protocol
-â”œâ”€â”€ loop-engineering.md        # Plan â†’ Implement â†’ Test â†’ Feedback â†’ Refine
-â”œâ”€â”€ graph-engineering.md       # Task dependency network + parallel work
-â”œâ”€â”€ release-checklist.md       # Pre-push verification gate
-â”œâ”€â”€ reports/                   # Agent run reports (evidence, not conversation)
-â”‚   â””â”€â”€ qa-m2-m3.md            # QA validation report
-â””â”€â”€ skills/                    # Reusable agent skills (procedures, not agents)
-    â”œâ”€â”€ README.md              # Skill inventory
-    â”œâ”€â”€ simulation-engine-skill.md
-    â”œâ”€â”€ frontend-component-skill.md
-    â”œâ”€â”€ test-writing-skill.md
-    â”œâ”€â”€ adr-writing-skill.md
-    â”œâ”€â”€ code-review-skill.md
-    â”œâ”€â”€ code-structure-skill.md
-    â”œâ”€â”€ compliance-skill.md
-    â””â”€â”€ release-skill.md
+├── README.md                  # This file — index
+├── AGENTS.md                  # Agent instructions (entry point)
+├── agent-team.md              # Real agents, scopes, handoff protocol
+├── loop-engineering.md        # Plan → Implement → Test → Feedback → Refine
+├── graph-engineering.md       # Task dependency network + parallel work
+├── release-checklist.md       # Pre-push verification gate
+├── reports/                   # Agent run reports (evidence, not conversation)
+│   └── qa-m2-m3.md            # QA validation report
+└── skills/                    # Reusable agent skills (procedures, not agents)
+    ├── README.md              # Skill inventory
+    ├── simulation-engine-skill.md
+    ├── frontend-component-skill.md
+    ├── test-writing-skill.md
+    ├── adr-writing-skill.md
+    ├── code-review-skill.md
+    ├── code-structure-skill.md
+    ├── compliance-skill.md
+    └── release-skill.md
 ```
 
 ## Why this structure?
@@ -36,10 +36,10 @@ The course documentation recommends reusable **skills** and explicit **subagent*
 
 ## Real Agents (see agent-team.md)
 
-1. Lead â€” coordination, architecture, merge decisions
-2. Domain Agent â€” `/src/lib/simulation/`
-3. Frontend Agent â€” `/src/components/`, `/src/app/`
-4. QA Agent â€” tests, CI (completed; 51/51 tests passing)
-5. Doc Agent â€” `/docs/`, `/rapport/`, `PRD.md`
+1. Lead — coordination, architecture, merge decisions
+2. Domain Agent — `/src/lib/simulation/`
+3. Frontend Agent — `/src/components/`, `/src/app/`
+4. QA Agent — tests, CI (completed; 51/51 tests passing)
+5. Doc Agent — `/docs/`, `/rapport/`, `PRD.md`
 
 > Only **spawned** agents are real. Fired and paper-only roles are recorded in `agent-team.md`.

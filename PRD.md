@@ -124,12 +124,12 @@ This section is maintained by the Doc Agent and updated as the Domain Agent and 
 | **M5: Gamification** | 4-score system, missions, seed bank | ⬜ Planned | `engine.calculateScores()` provides 4-score calculation; missions, win/lose conditions, seed bank unlocks still to implement |
 | **M6: Polish & Report** | Docker finalization, rapport PDF, video | ⬜ Planned | — |
 
-### M1 Details (complete)
+### Implementation Snapshot (current)
 
-- **Simulation engine:** `advanceDay`, `plantCrop`, `harvestField`, `calculateScores`, `getWeatherForSeason`
-- **Crop varieties (4):** wheat, maize, legume, rapeseed — each with season compatibility, growth days, nutrient/water demand, yield, price
-- **Fields:** 3 starting parcels with independent soil state (nitrogen, organic matter, pH, compaction, moisture, carbon)
-- **Equipment:** tractor & seeder (owned), irrigation (not yet owned)
-- **Canvas view:** top-down 2D — fields as circles, crop progress bars, livestock dots, sky background
-- **Controls:** advance day, plant a variety on a field, harvest a mature field, in-game message feedback
-- **Tests:** 51 deterministic Vitest tests covering farm creation, season advance, planting (incl. season rejection), harvesting, nitrogen cycle, organic matter, water/moisture, weather events, rotational grazing, biodiversity, carbon, player actions, and score effects
+- **M1 Foundation:** GitHub repo, Docker, Next.js App Router, Tailwind, CI, PRD/docs/ADRs, `.opencode/` agent knowledge.
+- **M2/M3 Simulation:** pure immutable engine in `src/lib/simulation/` — `advanceDay`, `plantCrop`, `harvestField`, `graze`/`movePaddock`, `fertilize`, `irrigate`, `plantCoverCrop`, `removeCoverCrop`, `addHedgerow`, `calculateScores`, `getWeatherForSeason`.
+- **Crop varieties (4):** wheat, maize, legume, rapeseed — season compatibility, growth days, nutrient/water demand, yield, price.
+- **Fields:** 3 starting parcels with independent soil state (nitrogen, organic matter, pH, compaction, moisture, carbon).
+- **Equipment:** tractor & seeder (owned), irrigation (not yet owned).
+- **UI (M4 partial):** top-down Canvas, HUD (4 scores + treasury + date + weather), controls (next day, plant, harvest, move paddock, messages). Missing: fertilize/irrigate/cover crop/hedgerow UI buttons.
+- **Tests:** 51 deterministic Vitest tests covering farm creation, season advance, planting, harvesting, nitrogen cycle, organic matter, water/moisture, weather events, rotational grazing, biodiversity, carbon, player actions, and score effects.

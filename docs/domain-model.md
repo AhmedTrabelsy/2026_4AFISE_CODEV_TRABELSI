@@ -27,7 +27,7 @@ The top-level container. Owns fields, livestock, treasury, equipment, and seed b
 | `fields` | Field[] | Owned parcels |
 | `livestock` | Animal[] | Owned animals |
 | `equipment` | Equipment[] | Tractors, tools, irrigation |
-| `seedBank` | SeedVariety[] | Unlocked heirloom varieties |
+| `seedBank` | string[] | Unlocked variety IDs (seed bank) |
 
 ### 2.2 Field
 
@@ -41,7 +41,7 @@ A parcel of land with independent soil state.
 | `crop` | CropInstance \| null | Currently planted crop |
 | `biodiversityIndex` | number (0–100) | Local biodiversity level |
 | `waterRetention` | number (0–100) | Based on soil organic matter |
-| `coordinates` | {x, y} | Position on map canvas |
+| `x`, `y` | number | Position on map canvas |
 
 ### 2.3 SoilState
 
@@ -109,7 +109,9 @@ Climate events affecting the simulation.
 | `type` | enum | Frost / Heatwave / HeavyRain / Drought / Normal |
 | `severity` | number (0–100) | Intensity |
 | `durationDays` | number | How long it lasts |
-| `affectedFields` | Field[] | Fields impacted |
+| `startDay` | number | Day of season when event activates |
+
+> Implementation note (M2): weather events are stored at farm level (`farm.weatherEvents`) and applied to all fields during the active window.
 
 ### 2.8 Equipment
 
@@ -188,10 +190,10 @@ if growth >= 100 → mature, ready for harvest
 | Constraint | Description |
 |------------|-------------|
 | **Season windows** | Crops can only be planted in compatible seasons |
-| **Labor/time** | Player has limited actions per day (energy constraint) |
+| **Labor/time** | *Planned (M5)* — player has limited actions per day (energy constraint) |
 | **Capital** | Purchases limited by treasury |
 | **Equipment** | Some operations require owned equipment |
-| **Soil limits** | pH outside 5.5–7.5 reduces crop growth |
+| **Soil limits** | pH is clamped to 3.0–10.0; optimal pH is ~6.5. Growth penalty outside 5.5–7.5 is a design target (not yet enforced in engine growth) |
 | **Overgrazing** | Paddock degradation if animals stay too long |
 | **Water** | Irrigation requires equipment and water source |
 
@@ -199,14 +201,14 @@ if growth >= 100 → mature, ready for harvest
 
 | Action | Precondition | Effects |
 |--------|--------------|---------|
-| `plant(field, variety)` | Season compatible, seeds available, treasury ≥ cost | CropInstance created, treasury − cost |
+| `plant(field, variety)` | Season compatible, variety in seed bank, field empty | CropInstance created, treasury − 100 seed cost *(treasury guard: planned)* |
 | `harvest(field)` | Crop mature | Yield added to inventory, treasury + revenue, soil nitrogen − |
 | `graze(animals, field)` | Animals owned, field has grass | Manure added, grass consumed, daysInPaddock +1 |
 | `movePaddock(animals, field)` | Animals owned, target field available | currentPaddock changed, daysInPaddock reset |
-| `fertilize(field, type)` | Equipment owned, fertilizer available | Soil nitrogen +, organic matter +/−, treasury − cost, biodiversity −/− |
-| `irrigate(field)` | Equipment owned, water available | Soil moisture +, treasury − cost |
+| `fertilize(field, type)` | Tractor owned, treasury ≥ cost | Soil nitrogen +, organic matter +/− (organic), treasury − cost, biodiversity − (synthetic) |
+| `irrigate(field)` | Irrigation equipment owned | Soil moisture +, treasury − 30 *(treasury guard: planned)* |
 | `purchase(item)` | Treasury ≥ cost | Item added, treasury − cost |
-| `rest()` | None | Day advances, energy restored |
+| `rest()` | *Planned (M5)* | Day advances, energy restored |
 
 ## 6. Domain Invariants
 

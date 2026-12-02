@@ -1,7 +1,7 @@
-﻿# Pre-Push Release Checklist
+# Pre-Push Release Checklist
 
 **Project:** Terre & Troupeau  
-**Owner:** Lead (manual gate â€” Release Agent was never spawned)
+**Owner:** Lead (manual gate — Release Agent was never spawned)
 **Status:** Template v1.1
 
 ---
@@ -15,12 +15,12 @@ Final quality gate before any `git push` to GitHub. The Lead completes this chec
 ## Checklist
 
 ### 1. Tests
-- [ ] `npm test` (vitest) â€” all tests pass
+- [ ] `npm test` (vitest) — all tests pass
 - [ ] Tests are deterministic (same input = same output)
 - [ ] Test coverage includes happy path + edge cases + error conditions
 
 ### 2. Build
-- [ ] `npm run build` â€” no TypeScript or build errors
+- [ ] `npm run build` — no TypeScript or build errors
 - [ ] Next.js production build succeeds
 
 ### 3. CI

@@ -1,9 +1,9 @@
-﻿# Agent/Subagent Team â€” Terre & Troupeau
+# Agent/Subagent Team — Terre & Troupeau
 
-**Project:** Terre & Troupeau â€” Regenerative Farm Steward  
+**Project:** Terre & Troupeau — Regenerative Farm Steward  
 **Co-development harness:** OpenCode  
-**Subject:** Agriculture et Ã©levage  
-**Status:** Active v3.1 â€” agent knowledge centralized in `.opencode/`
+**Subject:** Agriculture et élevage  
+**Status:** Active v3.1 — agent knowledge centralized in `.opencode/`
 
 ---
 
@@ -15,7 +15,7 @@ Per the course best practices (Foundational Concepts, slide 24):
 
 Each agent has **explicit responsibilities**, a **narrow context scope**, and **clear handoffs**. Only **actually spawned** agents are listed in the active roster.
 
-**Folder rule:** everything about agents lives in **`.opencode/`** â€” instructions, roster, process docs, and reusable skills. Product/domain documentation stays in `/docs/` and `PRD.md`.
+**Folder rule:** everything about agents lives in **`.opencode/`** — instructions, roster, process docs, and reusable skills. Product/domain documentation stays in `/docs/` and `PRD.md`.
 
 ---
 
@@ -23,10 +23,10 @@ Each agent has **explicit responsibilities**, a **narrow context scope**, and **
 
 | # | Agent | Role | Expertise | Scope (Files) | Status |
 |---|-------|------|-----------|---------------|--------|
-| 1 | **Lead** | Project coordinator | Humanâ€“AI co-development, Clean Architecture, ADRs, repo integrity | All docs, `/src/`, `README.md`, `PRD.md`, merge decisions | Active |
+| 1 | **Lead** | Project coordinator | Human–AI co-development, Clean Architecture, ADRs, repo integrity | All docs, `/src/`, `README.md`, `PRD.md`, merge decisions | Active |
 | 2 | **Domain Agent** | Simulation engine expert | Soil chemistry, crop growth, livestock grazing, weather, nitrogen cycle | `/src/lib/simulation/` | Completed M2/M3 |
 | 3 | **Frontend Agent** | UI/Rendering expert | Next.js, React, HTML5 Canvas, Tailwind, HUD, controls | `/src/components/`, `/src/app/` | Completed M4 base |
-| 4 | **QA Agent** | Testing & CI expert | Vitest, GitHub Actions, validation, determinism | `/src/lib/simulation/__tests__/`, `.github/workflows/` | Completed â€” 51/51 tests passing |
+| 4 | **QA Agent** | Testing & CI expert | Vitest, GitHub Actions, validation, determinism | `/src/lib/simulation/__tests__/`, `.github/workflows/` | Completed — 51/51 tests passing |
 | 5 | **Doc Agent** | Documentation & report expert | PRD, ADRs, scoring system, rapport PDF, video script | `/docs/`, `/rapport/`, `PRD.md` | Completed docs/outlines |
 
 ---
@@ -46,14 +46,14 @@ The Lead now performs structure/compliance/release checks manually, using the sk
 ## 4. Handoff Protocol (Active)
 
 ```
-Implementer (Domain/Frontend) â†’ Lead structure + compliance review â†’ QA â†’ Lead merge
+Implementer (Domain/Frontend) → Lead structure + compliance review → QA → Lead merge
 ```
 
-1. **Domain/Frontend Agent** implements a feature â†’ commits
+1. **Domain/Frontend Agent** implements a feature → commits
 2. **Lead** reviews file organization, `.opencode/` centralization, layer boundaries, imports, PRD/ADR alignment, no slop, no `claude.md`
-3. **QA Agent** writes/runs tests, validates CI â†’ approves or requests changes
-4. **Lead** makes the merge/push decision â†’ merges or requests changes
-5. Next agent starts â†’ rebuilds context from `PRD.md`, `/docs/`, `.opencode/`, and the last commit
+3. **QA Agent** writes/runs tests, validates CI → approves or requests changes
+4. **Lead** makes the merge/push decision → merges or requests changes
+5. Next agent starts → rebuilds context from `PRD.md`, `/docs/`, `.opencode/`, and the last commit
 
 ---
 
@@ -63,8 +63,8 @@ Implementer (Domain/Frontend) â†’ Lead structure + compliance review â†�
 |----------|----------------|
 | **Partitioning / Isolation** | Each agent works only on its scoped files; no agent edits another agent's domain without Lead approval |
 | **Checkpointing** | Each milestone = a git commit; agents resume from last commit + docs |
-| **Context Refresh** | New sessions rebuild context from `PRD.md`, `/docs/*`, `.opencode/*` â€” never from conversation history |
-| **Durable Knowledge** | Product/domain knowledge in `/docs/`; agent knowledge in `.opencode/`; no `claude.md` per Ã©noncÃ© |
+| **Context Refresh** | New sessions rebuild context from `PRD.md`, `/docs/*`, `.opencode/*` — never from conversation history |
+| **Durable Knowledge** | Product/domain knowledge in `/docs/`; agent knowledge in `.opencode/`; no `claude.md` per énoncé |
 
 ---
 

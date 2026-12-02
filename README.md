@@ -1,14 +1,14 @@
-﻿# 2026_4AFISE_CODEV_TRABELSI
+# 2026_4AFISE_CODEV_TRABELSI
 
-**Terre & Troupeau â€” Regenerative Farm Steward**
+**Terre & Troupeau ” Regenerative Farm Steward**
 
-A 2D serious game of simulation and management on the theme **"Agriculture et Ã©levage"** (Agriculture and Livestock Farming).
+A 2D serious game of simulation and management on the theme **"Agriculture et élevage"** (Agriculture and Livestock Farming).
 
-Built as part of the **Humanâ€“AI Co-development** course project (ENSIM / Le Mans UniversitÃ©, 2026).
+Built as part of the **Human“AI Co-development** course project (ENSIM / Le Mans Université, 2026).
 
-## ðŸŽ¯ Project Subject
+## 🎯 Project Subject
 
-**Agriculture et Ã©levage** â€” Manage a farm through real agronomic processes: crop rotation, soil chemistry, livestock rotational grazing, water management, biodiversity, climate events, and economics. The player must balance four competing scores:
+**Agriculture et élevage** ” Manage a farm through real agronomic processes: crop rotation, soil chemistry, livestock rotational grazing, water management, biodiversity, climate events, and economics. The player must balance four competing scores:
 
 | Score | What it measures |
 |-------|-----------------|
@@ -19,13 +19,13 @@ Built as part of the **Humanâ€“AI Co-development** course project (ENSIM / 
 
 ## ðŸ› ï¸ Tech Stack
 
-- **Framework:** Next.js (React) â€” frontend exclusively in JavaScript/TypeScript
+- **Framework:** Next.js (React) ” frontend exclusively in JavaScript/TypeScript
 - **Rendering:** HTML5 Canvas (2D top-down view)
 - **Styling:** Tailwind CSS
 - **Containerization:** Docker
 - **Language:** TypeScript
 
-## ðŸ“ Repository Structure
+## 📁 Repository Structure
 
 ```
 /.opencode/                 # EVERYTHING AGENT-RELATED (instructions, team, skills, process)
@@ -40,20 +40,20 @@ Dockerfile
 docker-compose.yml
 ```
 
-## ðŸ”„ Co-Development Approach (Humanâ€“AI)
+## 🔄 Co-Development Approach (Human“AI)
 
-This project follows a **humanâ€“AI co-development cycle**:
+This project follows a **human“AI co-development cycle**:
 
 - **Spec-driven development:** PRD and domain model written before implementation
-- **Iterative milestones:** GitHub Milestones structure the work (M1â€“M6)
+- **Iterative milestones:** GitHub Milestones structure the work (M1“M6)
 - **Architecture decisions documented:** Every significant choice recorded in `/docs/architecture-decisions.md`
 - **Agent knowledge centralized:** Everything about agents lives in `/.opencode/` (instructions, team, skills, process)
 - **Tests first:** TDD approach where practical
 - **No unreviewed bulk generation:** Small, reviewable changes only
 
-> **Note:** Per the project Ã©noncÃ©, no traces of other AI coding harnesses (e.g. `claude.md`) are present in this repository. OpenCode is the designated co-development harness.
+> **Note:** Per the project énoncé, no traces of other AI coding harnesses (e.g. `claude.md`) are present in this repository. OpenCode is the designated co-development harness.
 
-## ðŸš€ Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 
@@ -77,16 +77,16 @@ docker compose up --build
 
 Open http://localhost:3000
 
-## ðŸ“Š Evaluation Criteria (per Ã©noncÃ©)
+## ðŸ“Š Evaluation Criteria (per énoncé)
 
 | Criterion | Weight |
 |-----------|--------|
-| Co-development quality (humanâ€“AI cycle, milestones, repo structure, architecture decisions) | Priority |
+| Co-development quality (human“AI cycle, milestones, repo structure, architecture decisions) | Priority |
 | Serious game quality (domain fidelity, complexity, scoring system) | High |
 | Report clarity and completeness (2-3 pages in `/rapport/`) | Medium |
 | Demo video (90-120s, online, URI in report) | Medium |
 
-## ðŸ“… Milestones
+## 📅 Milestones
 
 | Milestone | Focus | Target |
 |-----------|-------|--------|
@@ -97,10 +97,10 @@ Open http://localhost:3000
 | **M5: Gamification** | 4-score system, missions, seed bank | Week 5 |
 | **M6: Polish & Report** | Docker finalization, rapport PDF, video | Week 6 |
 
-## ðŸ‘¤ Author
+## 👤 Author
 
-**Ahmed TRABELSI** â€” Solo developer
+**Ahmed TRABELSI** ” Solo developer
 
-## ðŸ“§ Teacher Access
+## 📧 Teacher Access
 
 GitHub user `manumoi` has been invited with read access to this repository.

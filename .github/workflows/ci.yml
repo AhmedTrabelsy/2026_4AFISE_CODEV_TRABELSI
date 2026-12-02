@@ -22,7 +22,10 @@ jobs:
         run: npm ci
 
       - name: Run lint
-        run: npm run lint || true
+        run: npm run lint
+
+      - name: Typecheck
+        run: npx tsc --noEmit
 
       - name: Run tests (Vitest)
         run: npm test

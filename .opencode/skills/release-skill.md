@@ -1,4 +1,4 @@
-﻿# Skill: Release (Pre-push Quality Gate)
+# Skill: Release (Pre-push Quality Gate)
 
 ## Trigger
 Invoke after the Lead's compliance review and QA approval. Final gate before any push to GitHub.
@@ -21,8 +21,8 @@ All files changed in the pending commit/PR.
 
 | Check | Description | Status |
 |-------|-------------|--------|
-| Tests pass | `npm test` (vitest) â€” all green | â˜ |
-| Build passes | `npm run build` â€” no errors | â˜ |
+| Tests pass | `npm test` (vitest) ” all green | â˜ |
+| Build passes | `npm run build` ” no errors | â˜ |
 | CI green | GitHub Actions workflow passing | â˜ |
 | Commit message | Descriptive, milestone-referenced | â˜ |
 | No `claude.md` | Confirmed absent | â˜ |
@@ -35,11 +35,11 @@ All files changed in the pending commit/PR.
 - The Lead authorizes the push after this checklist passes
 - If any check fails, the work returns to the implementer
 - Release decisions are documented in git commit messages
-- This is the final quality gate â€” no bypass
+- This is the final quality gate ” no bypass
 
 ## Example
 ```
 Input:  M2 Domain Core complete, Lead review and QA approved
-Output: Release decision â€” Approved for Push
+Output: Release decision ” Approved for Push
 Verify:  All checklist items passed, git push authorized
 ```

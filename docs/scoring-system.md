@@ -1,7 +1,7 @@
 # Scoring System — Terre & Troupeau
 
 **Project:** Terre & Troupeau  
-**Status:** Draft v1.0  
+**Status:** Accepted (M2 implementation aligned)  
 **Co-development:** OpenCode (Human–AI)
 
 ---
@@ -22,8 +22,10 @@ The game uses **four competing scores** (0–100 each) that reflect the real ten
 ### 2.1 Profit Score
 
 ```
-profit = clamp(0, 100, (treasury - initialTreasury) / targetProfit * 100)
+profit = clamp(0, 100, (treasury - 5000) / 10000 * 100)
 ```
+
+> Current engine constants: `initialTreasury = 5000`, `targetProfitDelta = 10000` (see `calculateScores` in `engine.ts`).
 
 - Based on cash flow relative to a target profit threshold
 - Revenue from crop sales, animal products
@@ -51,8 +53,10 @@ soilHealth = average(fields.map(f =>
 ### 2.3 Biodiversity Score
 
 ```
-biodiversity = average(fields.map(f => f.biodiversityIndex)) * diversityMultiplier
+biodiversity = average(fields.map(f => f.biodiversityIndex))
 ```
+
+> `diversityMultiplier` is a balancing lever reserved for future tuning; current engine uses the plain average.
 
 - Per-field biodiversity index based on crop diversity, hedgerows, pollinator presence
 - Monoculture penalty: same crop family repeatedly → significant reduction
@@ -63,8 +67,10 @@ biodiversity = average(fields.map(f => f.biodiversityIndex)) * diversityMultipli
 ### 2.4 Carbon Score
 
 ```
-carbon = average(fields.map(f => f.soil.carbon)) * sequestrationMultiplier
+carbon = average(fields.map(f => f.soil.carbon))
 ```
+
+> `sequestrationMultiplier` is a balancing lever reserved for future tuning; current engine uses the plain average.
 
 - Based on soil carbon content per field
 - Cover crops, reduced tillage, organic matter buildup → carbon ↑
