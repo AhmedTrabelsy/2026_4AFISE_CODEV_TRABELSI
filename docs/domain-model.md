@@ -1,4 +1,4 @@
-# Domain Model — Agriculture et élevage
+﻿# Domain Model — Agriculture et élevage
 
 **Project:** Terre & Troupeau  
 **Status:** Draft v1.0  

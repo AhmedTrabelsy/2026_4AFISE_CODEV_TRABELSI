@@ -1,4 +1,4 @@
-# Domain Validation Report — M1 Foundation
+﻿# Domain Validation Report — M1 Foundation
 
 **Agent:** Domain Agent (subagent)  
 **Date:** 2026-12-02  

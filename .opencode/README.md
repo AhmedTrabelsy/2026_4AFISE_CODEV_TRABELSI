@@ -1,4 +1,4 @@
-# .opencode — Agent Knowledge Base
+﻿# .opencode — Agent Knowledge Base
 
 Everything about AI agents on this project lives in this folder.
 

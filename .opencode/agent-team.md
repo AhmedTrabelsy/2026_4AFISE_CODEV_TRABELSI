@@ -1,4 +1,4 @@
-# Agent/Subagent Team — Terre & Troupeau
+﻿# Agent/Subagent Team — Terre & Troupeau
 
 **Project:** Terre & Troupeau — Regenerative Farm Steward  
 **Co-development harness:** OpenCode  

@@ -1,4 +1,4 @@
-# Pre-Push Release Checklist
+﻿# Pre-Push Release Checklist
 
 **Project:** Terre & Troupeau  
 **Owner:** Lead (manual gate — Release Agent was never spawned)

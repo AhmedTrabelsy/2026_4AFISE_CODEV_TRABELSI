@@ -1,4 +1,4 @@
-# Scoring System — Terre & Troupeau
+﻿# Scoring System — Terre & Troupeau
 
 **Project:** Terre & Troupeau  
 **Status:** Accepted (M2 implementation aligned)  

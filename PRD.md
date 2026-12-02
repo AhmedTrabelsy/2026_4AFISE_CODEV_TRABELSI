@@ -1,4 +1,4 @@
-# Product Requirements Document (PRD)
+﻿# Product Requirements Document (PRD)
 
 **Project:** Terre & Troupeau — Regenerative Farm Steward  
 **Subject:** Agriculture et élevage  

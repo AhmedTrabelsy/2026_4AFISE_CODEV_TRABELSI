@@ -1,4 +1,4 @@
-# Rapport de Projet
+﻿# Rapport de Projet
 
 Ce répertoire contiendra le **rapport de projet (PDF, 2-3 pages)** requis par l'énoncé.
 

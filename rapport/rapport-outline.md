@@ -1,4 +1,4 @@
-# Rapport de Projet — Plan détaillé (outline)
+﻿# Rapport de Projet — Plan détaillé (outline)
 
 **Projet :** Terre & Troupeau — Regenerative Farm Steward  
 **Auteur :** Ahmed TRABELSI (solo)  

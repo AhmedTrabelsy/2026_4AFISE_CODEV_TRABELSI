@@ -1,4 +1,4 @@
-# Skill: Frontend Component
+﻿# Skill: Frontend Component
 
 ## Trigger
 Invoke when a new player interaction, display, or UI control is needed (e.g., new button, HUD element, canvas visualization).

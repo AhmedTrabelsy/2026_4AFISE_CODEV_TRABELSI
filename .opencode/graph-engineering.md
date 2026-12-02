@@ -1,4 +1,4 @@
-# Graph Engineering — Task Dependency Network
+﻿# Graph Engineering — Task Dependency Network
 
 **Project:** Terre & Troupeau  
 **Source:** New AI-augmented SE (slide 5) — *"Graph engineering represents work as a network of tasks, dependencies, decisions, and agent interactions. This structure can enable parallel work and explicit coordination between steps."*

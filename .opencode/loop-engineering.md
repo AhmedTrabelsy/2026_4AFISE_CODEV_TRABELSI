@@ -1,4 +1,4 @@
-# Loop Engineering ” Development Cycle
+﻿# Loop Engineering ” Development Cycle
 
 **Project:** Terre & Troupeau  
 **Source:** New AI-augmented SE (slide 4) ” *"Loop engineering organizes development as repeated cycles of planning, implementation, testing, feedback, and refinement. Each iteration uses evidence to guide the next."*

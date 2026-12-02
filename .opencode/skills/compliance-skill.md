@@ -1,4 +1,4 @@
-# Skill: Compliance (Good Practices)
+﻿# Skill: Compliance (Good Practices)
 
 ## Trigger
 Invoke after implementation and QA, before the final merge/push decision. Verifies that the work adheres to course documentation, PRD/ADRs, and repository standards.

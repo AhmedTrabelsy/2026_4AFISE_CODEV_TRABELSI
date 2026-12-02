@@ -1,4 +1,4 @@
-# Script vidéo — Plan détaillé (outline)
+﻿# Script vidéo — Plan détaillé (outline)
 
 **Projet :** Terre & Troupeau — Regenerative Farm Steward  
 **Durée cible :** 90–120 secondes  

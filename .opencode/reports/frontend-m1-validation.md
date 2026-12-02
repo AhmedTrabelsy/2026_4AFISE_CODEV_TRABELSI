@@ -1,4 +1,4 @@
-# Frontend Validation Report — M1 Foundation
+﻿# Frontend Validation Report — M1 Foundation
 
 **Agent:** Frontend Agent (scope covered by Lead due to subagent quota error)  
 **Date:** 2026-12-02  

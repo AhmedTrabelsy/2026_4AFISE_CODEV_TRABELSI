@@ -1,4 +1,4 @@
-# QA Report - M1 Validation (Final Approval Gate)
+﻿# QA Report - M1 Validation (Final Approval Gate)
 
 **Agent:** QA Agent (subagent)
 **Date:** 2026-12-02

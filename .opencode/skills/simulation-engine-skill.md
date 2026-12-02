@@ -1,4 +1,4 @@
-# Skill: Simulation Engine
+﻿# Skill: Simulation Engine
 
 ## Trigger
 Invoke when a new domain entity, process, or rule needs to be added to the simulation engine (e.g., new crop variety, weather event type, soil process, livestock behavior).

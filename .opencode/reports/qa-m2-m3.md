@@ -1,4 +1,4 @@
-# QA Report — M2/M3 Simulation Core
+﻿# QA Report — M2/M3 Simulation Core
 
 **Agent:** QA Agent  
 **Date:** 2026-12-02  

@@ -1,4 +1,4 @@
-# M1 Final Approval — Terre & Troupeau
+﻿# M1 Final Approval — Terre & Troupeau
 
 **Project:** Terre & Troupeau — Regenerative Farm Steward  
 **Milestone:** M1 — Foundation  

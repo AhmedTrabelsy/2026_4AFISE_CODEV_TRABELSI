@@ -1,4 +1,4 @@
-# Agent Instructions — Terre & Troupeau
+﻿# Agent Instructions — Terre & Troupeau
 
 This file guides AI agents working on this repository. It is **not** `claude.md` — OpenCode is the designated co-development harness per the project énoncé.
 

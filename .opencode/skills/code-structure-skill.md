@@ -1,4 +1,4 @@
-# Skill: Code Structure
+﻿# Skill: Code Structure
 
 ## Trigger
 Invoke after Domain/Frontend Agent implements a feature and before QA Agent tests. Verifies file organization, layer boundaries, import rules, and centralized agent knowledge.

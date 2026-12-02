@@ -1,4 +1,4 @@
-# Agent Skills — Terre & Troupeau
+﻿# Agent Skills — Terre & Troupeau
 
 Reusable procedures and domain guidance for AI agents working on this project.
 

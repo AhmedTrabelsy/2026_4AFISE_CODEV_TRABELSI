@@ -1,4 +1,4 @@
-# Skill: Architecture Decision Record (ADR)
+﻿# Skill: Architecture Decision Record (ADR)
 
 ## Trigger
 Invoke when a new architectural choice is made or an existing one changes (e.g., new tech stack element, new layer, new pattern).

@@ -1,4 +1,4 @@
-# 2026_4AFISE_CODEV_TRABELSI
+﻿# 2026_4AFISE_CODEV_TRABELSI
 
 **Terre & Troupeau ” Regenerative Farm Steward**
 
@@ -6,56 +6,43 @@ A 2D serious game of simulation and management on the theme **"Agriculture et é
 
 Built as part of the **Human“AI Co-development** course project (ENSIM / Le Mans Université, 2026).
 
-## 🎯 Project Subject
-
-**Agriculture et élevage** ” Manage a farm through real agronomic processes: crop rotation, soil chemistry, livestock rotational grazing, water management, biodiversity, climate events, and economics. The player must balance four competing scores:
-
-| Score | What it measures |
-|-------|-----------------|
-| **Profit** | Economic viability (revenue âˆ’ costs) |
-| **Soil Health** | Long-term land productivity (nitrogen, organic matter, compaction, pH) |
-| **Biodiversity** | Ecosystem resilience (pollinators, hedgerows, monoculture penalties) |
-| **Carbon** | Soil carbon sequestration / climate impact |
-
-## ðŸ› ï¸ Tech Stack
-
-- **Framework:** Next.js (React) ” frontend exclusively in JavaScript/TypeScript
-- **Rendering:** HTML5 Canvas (2D top-down view)
-- **Styling:** Tailwind CSS
-- **Containerization:** Docker
-- **Language:** TypeScript
-
-## 📁 Repository Structure
-
-```
-/.opencode/                 # EVERYTHING AGENT-RELATED (instructions, team, skills, process)
-/docs/                    # Domain & architecture docs (domain model, ADRs, scoring)
-/rapport/                 # Project report (PDF, 2-3 pages)
-/src/                     # Application source code
-  /app/                   # Next.js App Router
-  /components/            # React components (game canvas, HUD, controls)
-  /lib/                   # Simulation engine (soil, crops, livestock, weather, economy)
-.github/workflows/        # CI pipeline
-Dockerfile
-docker-compose.yml
-```
-
-## 🔄 Co-Development Approach (Human“AI)
-
-This project follows a **human“AI co-development cycle**:
-
-- **Spec-driven development:** PRD and domain model written before implementation
-- **Iterative milestones:** GitHub Milestones structure the work (M1“M6)
-- **Architecture decisions documented:** Every significant choice recorded in `/docs/architecture-decisions.md`
-- **Agent knowledge centralized:** Everything about agents lives in `/.opencode/` (instructions, team, skills, process)
-- **Tests first:** TDD approach where practical
-- **No unreviewed bulk generation:** Small, reviewable changes only
-
-> **Note:** Per the project énoncé, no traces of other AI coding harnesses (e.g. `claude.md`) are present in this repository. OpenCode is the designated co-development harness.
-
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
+
+- **Node.js 18+** (Node 20+ recommended)
+- **npm** (comes with Node.js)
+- **Docker / Docker Compose** (optional, only for containerized run)
+
+> No administrator privileges are required for local development. On a university PC, use the normal Node.js/npm installation already provided and run the commands below in a user terminal.
+
+### Development (without Docker, recommended on university PCs)
+
+`ash
+npm install
+npm run dev
+`
+
+Open http://localhost:3000
+
+### Production build (without Docker)
+
+`ash
+npm run build
+npm start
+`
+
+### With Docker (optional)
+
+`ash
+docker compose up --build
+`
+
+Open http://localhost:3000
+
+> If Docker is not available or requires admin rights on your machine, use the non-Docker steps above.
+
+## Prerequisites
 
 - Node.js 18+
 - Docker & Docker Compose

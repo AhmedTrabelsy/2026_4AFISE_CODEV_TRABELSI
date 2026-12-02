@@ -1,4 +1,4 @@
-# Skill: Release (Pre-push Quality Gate)
+﻿# Skill: Release (Pre-push Quality Gate)
 
 ## Trigger
 Invoke after the Lead's compliance review and QA approval. Final gate before any push to GitHub.

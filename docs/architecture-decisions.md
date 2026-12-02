@@ -1,4 +1,4 @@
-# Architecture Decision Records (ADR)
+﻿# Architecture Decision Records (ADR)
 
 **Project:** Terre & Troupeau  
 **Status:** Draft v1.0  
