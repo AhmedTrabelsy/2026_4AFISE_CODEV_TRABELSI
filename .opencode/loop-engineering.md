@@ -1,14 +1,14 @@
-# Loop Engineering — Development Cycle
+﻿# Loop Engineering â€” Development Cycle
 
 **Project:** Terre & Troupeau  
-**Source:** New AI-augmented SE (slide 4) — *"Loop engineering organizes development as repeated cycles of planning, implementation, testing, feedback, and refinement. Each iteration uses evidence to guide the next."*
+**Source:** New AI-augmented SE (slide 4) â€” *"Loop engineering organizes development as repeated cycles of planning, implementation, testing, feedback, and refinement. Each iteration uses evidence to guide the next."*
 
 ---
 
 ## The Loop
 
 ```
-Plan → Implement → Test → Feedback → Refine → (back to Plan)
+Plan â†’ Implement â†’ Test â†’ Feedback â†’ Refine â†’ (back to Plan)
 ```
 
 ### 1. Plan
@@ -19,7 +19,7 @@ Plan → Implement → Test → Feedback → Refine → (back to Plan)
 
 ### 2. Implement
 - Agent works within its scoped files only
-- Follow `.agents/skills/*` procedures
+- Follow `.opencode/skills/*` procedures
 - Small, reviewable changes (no bulk generation)
 - Commit with descriptive message
 
@@ -32,7 +32,7 @@ Plan → Implement → Test → Feedback → Refine → (back to Plan)
 ### 4. Feedback
 - Lead reviews against PRD, ADRs, and test results
 - Feedback references specific files and lines
-- Approved → merge; Rejected → agent refines
+- Approved â†’ merge; Rejected â†’ agent refines
 
 ### 5. Refine
 - Address review feedback
@@ -46,12 +46,12 @@ Plan → Implement → Test → Feedback → Refine → (back to Plan)
 
 | Milestone | Plan | Implement | Test | Feedback | Refine | Status |
 |-----------|------|-----------|------|----------|--------|--------|
-| M1: Foundation | ✅ | ✅ | ✅ | ✅ | ✅ | Complete |
-| M2: Domain Core | ✅ | ✅ | ✅ | ✅ | ✅ | Complete |
-| M3: Simulation Logic | ✅ | ✅ | ✅ | ✅ | ✅ | Complete — 51/51 tests passing |
-| M4: Player Interaction | ✅ | ✅ | 🟡 | 🟡 | 🟡 | Base UI complete; actions missing |
-| M5: Gamification | ✅ | ⏳ | ⏳ | ⏳ | ⏳ | Pending |
-| M6: Polish & Report | ✅ | ⏳ | ⏳ | ⏳ | ⏳ | Pending |
+| M1: Foundation | âœ… | âœ… | âœ… | âœ… | âœ… | Complete |
+| M2: Domain Core | âœ… | âœ… | âœ… | âœ… | âœ… | Complete |
+| M3: Simulation Logic | âœ… | âœ… | âœ… | âœ… | âœ… | Complete â€” 51/51 tests passing |
+| M4: Player Interaction | âœ… | âœ… | ðŸŸ¡ | ðŸŸ¡ | ðŸŸ¡ | Base UI complete; actions missing |
+| M5: Gamification | âœ… | â³ | â³ | â³ | â³ | Pending |
+| M6: Polish & Report | âœ… | â³ | â³ | â³ | â³ | Pending |
 
 ---
 

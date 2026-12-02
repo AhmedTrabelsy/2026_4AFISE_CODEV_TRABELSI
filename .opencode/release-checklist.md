@@ -1,7 +1,7 @@
-# Pre-Push Release Checklist
+﻿# Pre-Push Release Checklist
 
 **Project:** Terre & Troupeau  
-**Owner:** Lead (manual gate — Release Agent was never spawned)
+**Owner:** Lead (manual gate â€” Release Agent was never spawned)
 **Status:** Template v1.1
 
 ---
@@ -15,12 +15,12 @@ Final quality gate before any `git push` to GitHub. The Lead completes this chec
 ## Checklist
 
 ### 1. Tests
-- [ ] `npm test` (vitest) — all tests pass
+- [ ] `npm test` (vitest) â€” all tests pass
 - [ ] Tests are deterministic (same input = same output)
 - [ ] Test coverage includes happy path + edge cases + error conditions
 
 ### 2. Build
-- [ ] `npm run build` — no TypeScript or build errors
+- [ ] `npm run build` â€” no TypeScript or build errors
 - [ ] Next.js production build succeeds
 
 ### 3. CI
@@ -32,8 +32,8 @@ Final quality gate before any `git push` to GitHub. The Lead completes this chec
 - [ ] `docs/architecture-decisions.md` has ADRs for all significant choices
 - [ ] `docs/domain-model.md` matches actual domain entities/processes
 - [ ] `docs/scoring-system.md` matches actual score formulas
-- [ ] `.agents/agent-team.md` current with team structure
-- [ ] All agent knowledge is under `.agents/` (no root `skills/`, no agent docs in `/docs/`)
+- [ ] `.opencode/agent-team.md` current with team structure
+- [ ] All agent knowledge is under `.opencode/` (no root `skills/`, no agent docs in `/docs/`)
 
 ### 5. Code Quality
 - [ ] No `claude.md` or other AI harness traces
@@ -48,9 +48,9 @@ Final quality gate before any `git push` to GitHub. The Lead completes this chec
 - [ ] Branch is up to date with main
 
 ### 7. Agent Chain
-- [ ] Lead structure + compliance review completed using `.agents/skills/code-structure-skill.md` and `.agents/skills/compliance-skill.md`
+- [ ] Lead structure + compliance review completed using `.opencode/skills/code-structure-skill.md` and `.opencode/skills/compliance-skill.md`
 - [ ] QA Agent approved
-- [ ] Lead final release approval using `.agents/skills/release-skill.md`
+- [ ] Lead final release approval using `.opencode/skills/release-skill.md`
 
 ---
 

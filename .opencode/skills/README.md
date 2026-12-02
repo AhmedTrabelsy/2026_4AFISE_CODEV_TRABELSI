@@ -1,4 +1,4 @@
-# Agent Skills — Terre & Troupeau
+﻿# Agent Skills â€” Terre & Troupeau
 
 Reusable procedures and domain guidance for AI agents working on this project.
 
@@ -22,14 +22,14 @@ And (New AI-augmented SE, slide 11):
 | `adr-writing-skill` | Document architecture decisions | New architectural choice or trade-off |
 | `code-review-skill` | Review agent-generated code | Any code ready for merge |
 | `compliance-skill` | Enforce good practices & documentation adherence | After QA, before final release check |
-| `code-structure-skill` | Enforce file organization, layer boundaries, and `.agents/` centralization | After implementer, before QA |
-| `release-skill` | Pre-push quality gate — final approval | After Lead compliance review, before push |
+| `code-structure-skill` | Enforce file organization, layer boundaries, and `.opencode/` centralization | After implementer, before QA |
+| `release-skill` | Pre-push quality gate â€” final approval | After Lead compliance review, before push |
 
 ## Skill Format
 
 Each skill file contains:
-- **Trigger** — When to invoke this skill
-- **Input** — What information the skill needs
-- **Output** — What the skill produces
-- **Verification** — How to confirm the output is correct
-- **Conventions** — Coding standards to follow
+- **Trigger** â€” When to invoke this skill
+- **Input** â€” What information the skill needs
+- **Output** â€” What the skill produces
+- **Verification** â€” How to confirm the output is correct
+- **Conventions** â€” Coding standards to follow

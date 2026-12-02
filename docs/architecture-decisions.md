@@ -1,12 +1,12 @@
-# Architecture Decision Records (ADR)
+﻿# Architecture Decision Records (ADR)
 
 **Project:** Terre & Troupeau  
 **Status:** Draft v1.0  
-**Co-development:** OpenCode (Human–AI)
+**Co-development:** OpenCode (Humanâ€“AI)
 
 ---
 
-## ADR-001: Frontend Framework — Next.js (React)
+## ADR-001: Frontend Framework â€” Next.js (React)
 
 **Status:** Accepted  
 **Date:** 2026-12-02
@@ -17,7 +17,7 @@ Use **Next.js** with the App Router as the frontend framework, TypeScript for ty
 
 ### Rationale
 
-- The énoncé requires a JavaScript framework (Next.js, Angular, Vue.js are examples)
+- The Ã©noncÃ© requires a JavaScript framework (Next.js, Angular, Vue.js are examples)
 - Next.js provides server-side rendering, API routes, and a modern React ecosystem
 - TypeScript catches domain model errors at compile time (critical for a simulation with interconnected systems)
 - Widely recognized by the teaching team; easy to demonstrate and explain
@@ -40,7 +40,7 @@ Use **Next.js** with the App Router as the frontend framework, TypeScript for ty
 
 ---
 
-## ADR-002: 2D Rendering — HTML5 Canvas
+## ADR-002: 2D Rendering â€” HTML5 Canvas
 
 **Status:** Accepted  
 **Date:** 2026-12-02
@@ -51,7 +51,7 @@ Render the farm simulation using **HTML5 Canvas** via a custom React component, 
 
 ### Rationale
 
-- The énoncé states: **"La fidélité de la modélisation du domaine primera sur la sophistication graphique"** (domain modeling fidelity takes priority over graphical sophistication)
+- The Ã©noncÃ© states: **"La fidÃ©litÃ© de la modÃ©lisation du domaine primera sur la sophistication graphique"** (domain modeling fidelity takes priority over graphical sophistication)
 - Canvas gives direct control over the simulation loop without engine overhead
 - Lighter bundle size, fewer dependencies, easier to explain and modify
 - Sufficient for a top-down 2D farm view (fields, animals, UI overlays)
@@ -73,7 +73,7 @@ Render the farm simulation using **HTML5 Canvas** via a custom React component, 
 
 ---
 
-## ADR-003: Architecture — Clean Architecture with Domain Separation
+## ADR-003: Architecture â€” Clean Architecture with Domain Separation
 
 **Status:** Accepted  
 **Date:** 2026-12-02
@@ -94,24 +94,24 @@ Organize code using **Clean Architecture** principles: dependencies point inward
 
 ```
 /src/
-  /lib/simulation/      # DOMAIN LAYER — pure TypeScript, no React/Canvas deps
+  /lib/simulation/      # DOMAIN LAYER â€” pure TypeScript, no React/Canvas deps
     engine.ts           # Simulation orchestrator + calculateScores
     types.ts            # Domain entities (Field, Crop, Animal, SoilState...)
     crop-varieties.ts   # Crop variety definitions
-  /components/          # PRESENTATION LAYER — React + Canvas
-  /app/                 # ADAPTER LAYER — Next.js pages, API routes
+  /components/          # PRESENTATION LAYER â€” React + Canvas
+  /app/                 # ADAPTER LAYER â€” Next.js pages, API routes
 ```
 
 ### Consequences
 
-- Domain layer has zero React/Canvas dependencies — fully unit testable
+- Domain layer has zero React/Canvas dependencies â€” fully unit testable
 - UI layer depends on domain layer, never the reverse
 - Clear import boundaries enforced by code organization
 - Architecture documented for future agents/developers
 
 ---
 
-## ADR-004: Containerization — Docker + Docker Compose
+## ADR-004: Containerization â€” Docker + Docker Compose
 
 **Status:** Accepted  
 **Date:** 2026-12-02
@@ -122,7 +122,7 @@ Dockerize the Next.js application with a multi-stage Dockerfile and Docker Compo
 
 ### Rationale
 
-- The énoncé explicitly requires: **"Votre application sera une webapp dockerisée"**
+- The Ã©noncÃ© explicitly requires: **"Votre application sera une webapp dockerisÃ©e"**
 - Ensures consistent environment across development and submission
 - Simple one-command startup (`docker compose up`)
 - Easy for the teaching team to run and evaluate
@@ -136,7 +136,7 @@ Dockerize the Next.js application with a multi-stage Dockerfile and Docker Compo
 
 ---
 
-## ADR-005: State Management — React State + Canvas Game Loop
+## ADR-005: State Management â€” React State + Canvas Game Loop
 
 **Status:** Accepted  
 **Date:** 2026-12-02
@@ -160,18 +160,18 @@ Use React state for UI/dashboard/controls state, and a closed-loop simulation st
 
 ---
 
-## ADR-006: Co-Development Durability — Documentation Over Agent Config
+## ADR-006: Co-Development Durability â€” Documentation Over Agent Config
 
 **Status:** Accepted  
 **Date:** 2026-12-02
 
 ### Decision
 
-Preserve project knowledge in standard markdown files. Domain and architecture knowledge lives in `/docs/*` + `PRD.md`; all agent-related knowledge is centralized in `/.agents/*`. No AI agent configuration files outside `.agents/`.
+Preserve project knowledge in standard markdown files. Domain and architecture knowledge lives in `/docs/*` + `PRD.md`; all agent-related knowledge is centralized in `/.opencode/*`. No AI agent configuration files outside `.opencode/`.
 
 ### Rationale
 
-- The énoncé bans traces of other AI harnesses (`claude.md` example)
+- The Ã©noncÃ© bans traces of other AI harnesses (`claude.md` example)
 - OpenCode is the designated harness; no agent-specific config needed in repo
 - Markdown docs are model-agnostic: if context is lost or models change, any agent can reconstruct the project from these files
 - Aligns with documentation best practices: *"Keep documentation about design decisions"* and *"Avoid Context Rot -> a new session for each new milestone"*
@@ -179,12 +179,12 @@ Preserve project knowledge in standard markdown files. Domain and architecture k
 ### Consequences
 
 - No `claude.md`, `.cursor/`, or similar agent config files in the repo
-- Architectural and domain knowledge lives in `/docs/` and root-level markdown; all agent knowledge is centralized in `/.agents/`
+- Architectural and domain knowledge lives in `/docs/` and root-level markdown; all agent knowledge is centralized in `/.opencode/`
 - GitHub Milestones track iterative progress (visible trace of co-development)
 
 ---
 
-## ADR-007: Simulation Engine — Immutable Functional State
+## ADR-007: Simulation Engine â€” Immutable Functional State
 
 **Status:** Accepted  
 **Date:** 2026-12-02
@@ -211,14 +211,14 @@ The simulation engine uses **immutable, functional state updates**: every engine
 
 ### Consequences
 
-- All engine functions are pure: same input → same output, no side effects
+- All engine functions are pure: same input â†’ same output, no side effects
 - React state in `controls.tsx` holds the `Farm` and replaces it on each player action
 - Canvas re-renders whenever the `farm` prop reference changes
 - Straightforward to add replay/undo and deterministic CI testing later
 
 ---
 
-## ADR-008: Branching Strategy — Trunk-Based with Feature Branches
+## ADR-008: Branching Strategy â€” Trunk-Based with Feature Branches
 
 **Status:** Accepted  
 **Date:** 2026-12-02
@@ -244,14 +244,14 @@ Use **trunk-based development** with short-lived feature branches. All feature b
 
 ---
 
-## ADR-009: Deep Modules — Simulation Engine as Deep Module
+## ADR-009: Deep Modules â€” Simulation Engine as Deep Module
 
 **Status:** Accepted  
 **Date:** 2026-12-02
 
 ### Decision
 
-Design the simulation engine (`/src/lib/simulation/`) as a **deep module** — substantial functionality behind a small, simple interface.
+Design the simulation engine (`/src/lib/simulation/`) as a **deep module** â€” substantial functionality behind a small, simple interface.
 
 ### Rationale
 
@@ -270,7 +270,7 @@ Design the simulation engine (`/src/lib/simulation/`) as a **deep module** — s
 
 ---
 
-## ADR-010: Architecture Orthogonality — Layer Separation
+## ADR-010: Architecture Orthogonality â€” Layer Separation
 
 **Status:** Accepted  
 **Date:** 2026-12-02
@@ -290,7 +290,7 @@ Enforce architecture orthogonality: changes in one concern (UI, simulation, scor
 
 - UI changes never require simulation changes (and vice versa)
 - Scoring changes are isolated to `engine.ts` (`calculateScores`)
-- Agent work is partitioned — no conflicting edits
+- Agent work is partitioned â€” no conflicting edits
 - Each concern can evolve independently
 
 ---

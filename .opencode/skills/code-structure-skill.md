@@ -1,4 +1,4 @@
-# Skill: Code Structure
+﻿# Skill: Code Structure
 
 ## Trigger
 Invoke after Domain/Frontend Agent implements a feature and before QA Agent tests. Verifies file organization, layer boundaries, import rules, and centralized agent knowledge.
@@ -19,26 +19,26 @@ Files: `/src/` and repository root layout.
 
 | Check | Description | Status |
 |-------|-------------|--------|
-| Layer boundaries | Domain layer has zero React/Canvas imports | ☐ |
-| Import rules | No circular imports; dependencies point inward | ☐ |
-| Naming conventions | Consistent file/function/variable names | ☐ |
-| Deep module | Simulation exports minimal public API | ☐ |
-| File organization | Files in correct directories per scope | ☐ |
-| Agent knowledge centralized | Everything agent-related lives under `.agents/` (no root `skills/` or scattered agent docs) | ☐ |
-| Agent scope | No agent edited another agent's domain files | ☐ |
-| Type safety | TypeScript strict mode, no `any` where avoidable | ☐ |
-| Export clarity | `index.ts` exports are clean and intentional | ☐ |
+| Layer boundaries | Domain layer has zero React/Canvas imports | â˜ |
+| Import rules | No circular imports; dependencies point inward | â˜ |
+| Naming conventions | Consistent file/function/variable names | â˜ |
+| Deep module | Simulation exports minimal public API | â˜ |
+| File organization | Files in correct directories per scope | â˜ |
+| Agent knowledge centralized | Everything agent-related lives under `.opencode/` (no root `skills/` or scattered agent docs) | â˜ |
+| Agent scope | No agent edited another agent's domain files | â˜ |
+| Type safety | TypeScript strict mode, no `any` where avoidable | â˜ |
+| Export clarity | `index.ts` exports are clean and intentional | â˜ |
 
 ## Conventions
 - Domain layer (`/src/lib/simulation/`): pure TypeScript, zero React/Canvas
 - Presentation layer (`/src/components/`): React + Canvas only
 - Adapter layer (`/src/app/`): Next.js pages, state lifting
-- Agent layer (`/.agents/`): instructions, team roster, process docs, skills
+- Agent layer (`/.opencode/`): instructions, team roster, process docs, skills
 - Imports: absolute paths (`@/lib/simulation`) preferred over relative
 
 ## Example
 ```
 Input:  New player action added to engine.ts
-Output: Structure report — layer boundaries respected, deep module interface maintained
+Output: Structure report â€” layer boundaries respected, deep module interface maintained
 Verify:  All checkboxes passed, QA Agent notified
 ```
