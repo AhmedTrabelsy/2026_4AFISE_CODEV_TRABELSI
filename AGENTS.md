@@ -33,30 +33,27 @@ This file guides AI agents working on this repository. It is **not** `claude.md`
 .github/workflows/    # CI pipeline
 ```
 
-## Agent Team (8 Agents — see docs/agent-team.md)
-| # | Agent | Scope |
-|---|-------|-------|
-| 1 | Lead | Overall coordination, architecture, repo integrity, merge decisions |
-| 2 | Domain Agent | `/src/lib/simulation/` — agronomic logic, deterministic simulation |
-| 3 | Frontend Agent | `/src/components/`, `/src/app/` — React, Canvas, UI |
-| 4 | QA Agent | Tests, CI, determinism, quality validation |
-| 5 | Doc Agent | `/docs/`, `/rapport/`, `PRD.md` — documentation & reports |
-| 6 | Compliance Agent | Good practices: PRD/ADR alignment, SOLID, no slop, no `claude.md` |
-| 7 | Code Structure Agent | Layer boundaries, import rules, naming, deep module interfaces |
-| 8 | Release Agent | Pre-push quality gate — final approval before push |
+## Agent Team (Real Spawned Agents Only — see docs/agent-team.md)
+| # | Agent | Scope | Status |
+|---|-------|-------|--------|
+| 1 | Lead | Overall coordination, architecture, repo integrity, merge decisions | Active |
+| 2 | Domain Agent | `/src/lib/simulation/` — agronomic logic, deterministic simulation | Completed M2 |
+| 3 | Frontend Agent | `/src/components/`, `/src/app/` — React, Canvas, UI | Completed |
+| 4 | QA Agent | Tests, CI, determinism, quality validation | Completed |
+| 5 | Doc Agent | `/docs/`, `/rapport/`, `PRD.md` — documentation & reports | Completed |
 
-## Handoff Protocol (8-Agent Chain)
+> **Note:** Compliance, Code Structure, and Release were documented but never actually spawned as real agents. The Code Structure Agent has been **fired** (2026-12-02) for failing to catch duplicate ADR-007 and dead `scoring.ts` in the current repo structure. Its checks are now performed manually by the Lead. Only real, spawned agents belong in this roster.
+
+## Handoff Protocol (Active)
 ```
-Implementer (Domain/Frontend) → Code Structure → QA → Compliance → Release → Lead → Merge
+Implementer → Lead review (includes structure + compliance checks) → Merge
 ```
 
 1. **Domain/Frontend Agent** implements feature → commits with descriptive message
-2. **Code Structure Agent** reviews file organization, layer boundaries, imports → approves or requests changes
+2. **Lead** reviews code structure, layer boundaries, imports, PRD/ADR alignment, no slop, no `claude.md`
 3. **QA Agent** writes/runs tests, validates CI → approves or requests changes
-4. **Compliance Agent** checks documentation adherence, SOLID, no slop, no `claude.md` → approves or requests changes
-5. **Release Agent** runs final pre-push checks (tests green, CI passing) → approves or blocks push
-6. **Lead** reviews the full chain, makes merge decision → merges or requests changes
-7. Next agent starts → reads updated docs + last commit as fresh context
+4. **Lead** makes merge decision → merges or requests changes
+5. Next agent starts → reads updated docs + last commit as fresh context
 
 ## Context Management (Anti-Context-Rot)
 - New session per milestone; rebuild context from docs + last commit

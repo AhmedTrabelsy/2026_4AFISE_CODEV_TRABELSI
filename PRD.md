@@ -118,10 +118,10 @@ This section is maintained by the Doc Agent and updated as the Domain Agent and 
 | Milestone | Focus | Status | Implemented (to date) |
 |-----------|-------|--------|----------------------|
 | **M1: Foundation** | Repo setup, Docker + Next.js scaffold, CI | ✅ Done | GitHub repo (`2026_4AFISE_CODEV_TRABELSI`), `Dockerfile`, `docker-compose.yml`, Next.js App Router, Tailwind, Vitest CI workflow, `.gitignore` |
-| **M2: Domain Core** | Entity system, time/season engine | 🟡 In progress | Domain types (`src/lib/simulation/types.ts`), engine (`engine.ts`) with day/season advancement, crop varieties (`crop-varieties.ts`), initial farm state with 3 fields |
-| **M3: Simulation Logic** | Crop growth, livestock, soil, weather | ⬜ Planned | — |
-| **M4: Player Interaction** | Canvas UI, controls, dashboard | 🟡 Partial | HTML5 Canvas field/livestock rendering, HUD (4 scores + treasury + date), controls panel (next day, plant variety, harvest field, in-game messages) |
-| **M5: Gamification** | 4-score system, missions, seed bank | ⬜ Planned | `src/lib/scoring.ts` placeholder exists; `engine.calculateScores()` provides interim 4-score calculation |
+| **M2: Domain Core** | Entity system, time/season engine | ✅ Done | Domain types (`types.ts`), immutable pure engine (`engine.ts`), day/season advancement, crop varieties, 3 fields initial farm |
+| **M3: Simulation Logic** | Crop growth, livestock, soil, weather | ✅ Done | Nitrogen cycle, organic matter, water system, rotational grazing + overgrazing, weather events (frost/heatwave/heavy rain/drought), biodiversity, carbon sequestration; ~60 Vitest tests |
+| **M4: Player Interaction** | Canvas UI, controls, dashboard | 🟡 Partial | HTML5 Canvas field/livestock rendering, HUD (4 scores + treasury + date + weather), controls (next day, plant, harvest, move paddock, messages). Missing: fertilize/irrigate/cover crop/hedgerow UI buttons |
+| **M5: Gamification** | 4-score system, missions, seed bank | ⬜ Planned | `engine.calculateScores()` provides 4-score calculation; missions, win/lose conditions, seed bank unlocks still to implement |
 | **M6: Polish & Report** | Docker finalization, rapport PDF, video | ⬜ Planned | — |
 
 ### M1 Details (complete)

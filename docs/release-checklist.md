@@ -47,10 +47,9 @@ Final quality gate before any `git push` to GitHub. The Release Agent completes 
 - [ ] Branch is up to date with main
 
 ### 7. Agent Chain
-- [ ] Code Structure Agent approved
+- [ ] Lead structure + compliance review completed (Code Structure / Compliance agents fired — not real)
 - [ ] QA Agent approved
-- [ ] Compliance Agent approved
-- [ ] Release Agent (this checklist) — final approval
+- [ ] Lead final approval (Release Agent fired — not real)
 
 ---
 

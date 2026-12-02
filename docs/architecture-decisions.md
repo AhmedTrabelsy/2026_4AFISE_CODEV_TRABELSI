@@ -95,10 +95,9 @@ Organize code using **Clean Architecture** principles: dependencies point inward
 ```
 /src/
   /lib/simulation/      # DOMAIN LAYER — pure TypeScript, no React/Canvas deps
-    engine.ts           # Simulation orchestrator
-    entities/           # Domain entities (Field, Crop, Animal, SoilState...)
-    processes/          # Domain processes (growth, nitrogen, grazing, weather...)
-  /lib/scoring.ts       # DOMAIN LAYER — score calculation
+    engine.ts           # Simulation orchestrator + calculateScores
+    types.ts            # Domain entities (Field, Crop, Animal, SoilState...)
+    crop-varieties.ts   # Crop variety definitions
   /components/          # PRESENTATION LAYER — React + Canvas
   /app/                 # ADAPTER LAYER — Next.js pages, API routes
 ```
@@ -219,31 +218,6 @@ The simulation engine uses **immutable, functional state updates**: every engine
 
 ---
 
-## ADR-007: Simulation Engine — Immutable Functional State
-
-**Status:** Accepted  
-**Date:** 2026-12-02
-
-### Decision
-
-The simulation engine uses immutable, pure functional state — all functions take a `Farm` object and return a new `Farm` object without mutating the input.
-
-### Rationale
-
-- Pure functions are deterministic: same input → same output, enabling reliable testing
-- No side effects outside the returned Farm object
-- Straightforward to add replay/undo and deterministic CI testing later
-- Aligns with Clean Architecture — domain layer is independently testable
-
-### Consequences
-
-- All engine functions follow `(farm: Farm, ...args) => Farm` signature
-- Frontend state replaces the Farm object on each action (React state pattern)
-- No mutation of input parameters
-- Easier to reason about state transitions
-
----
-
 ## ADR-008: Branching Strategy — Trunk-Based with Feature Branches
 
 **Status:** Accepted  
@@ -315,7 +289,7 @@ Enforce architecture orthogonality: changes in one concern (UI, simulation, scor
 ### Consequences
 
 - UI changes never require simulation changes (and vice versa)
-- Scoring changes are isolated to `scoring.ts` and `engine.ts`
+- Scoring changes are isolated to `engine.ts` (`calculateScores`)
 - Agent work is partitioned — no conflicting edits
 - Each concern can evolve independently
 
@@ -328,3 +302,4 @@ Enforce architecture orthogonality: changes in one concern (UI, simulation, scor
 | v1.0 | 2026-12-02 | Ahmed TRABELSI + OpenCode | Initial ADR set (ADR-001 to ADR-006) |
 | v1.1 | 2026-12-02 | Doc Agent + OpenCode | Added ADR-007 (immutable functional simulation state) |
 | v1.2 | 2026-12-02 | Ahmed TRABELSI + OpenCode | Added ADR-008 (branching), ADR-009 (deep modules), ADR-010 (orthogonality) |
+| v1.3 | 2026-12-02 | Lead (manual review) | Removed duplicate ADR-007 section; corrected stale `scoring.ts` references (dead placeholder file deleted) |
