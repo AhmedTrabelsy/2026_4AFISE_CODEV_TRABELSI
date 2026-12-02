@@ -1,0 +1,112 @@
+# Product Requirements Document (PRD)
+
+**Project:** Terre & Troupeau — Regenerative Farm Steward  
+**Subject:** Agriculture et élevage  
+**Author:** Ahmed TRABELSI (solo)  
+**Status:** Draft v1.0  
+**Co-development harness:** OpenCode
+
+---
+
+## 1. Purpose
+
+Build a 2D serious game (simulation + management) that models real agricultural and livestock processes with high domain fidelity. The game is a webapp, dockerized, with a JavaScript/TypeScript frontend (Next.js). The primary goal is to demonstrate a rigorous human–AI co-development software engineering process, not merely to produce a functional application.
+
+## 2. Target Users
+
+- **Primary:** Students and educators interested in sustainable agriculture, regenerative farming, and farm management
+- **Secondary:** General players interested in serious games and ecological simulation
+
+## 3. Problem Statement
+
+Most farm games reduce agriculture to a simple "plant → harvest → sell" loop with no meaningful trade-offs. Real farming requires balancing competing objectives: short-term profit vs. long-term soil health, intensive production vs. biodiversity, economic risk vs. ecological resilience. This game models those real tensions so players experience the complexity of actual farm stewardship.
+
+## 4. Core Features
+
+### 4.1 Simulation Engine (Headless)
+
+| Feature | Description |
+|---------|-------------|
+| **Time & Seasons** | Advancing time with seasonal cycles (spring, summer, autumn, winter) affecting crop growth and livestock |
+| **Fields** | Multiple parcels of land, each with independent soil state (nitrogen, organic matter, pH, compaction, moisture) |
+| **Crops** | Crop types with real agronomic properties (growth duration, nutrient needs, yield, season compatibility) |
+| **Crop Rotation** | Benefits from rotating crop families; penalties for monoculture |
+| **Livestock** | Animals with rotational grazing; overgrazing risk; manure production as fertilizer |
+| **Soil Chemistry** | Nitrogen cycle, organic matter accumulation/depletion, compaction from machinery, pH drift |
+| **Water** | Irrigation needs, drought events, runoff, water retention based on soil organic matter |
+| **Weather** | Seasonal weather events: frost, heatwave, heavy rain — each with crop/livestock impacts |
+| **Biodiversity** | Pollinator populations, hedgerows, natural pest predators; monoculture penalties |
+| **Economics** | Input costs (seeds, fertilizer, fuel, equipment), market price fluctuations, subsidies, labor constraints |
+| **Carbon** | Soil carbon sequestration based on practices (cover crops, reduced tillage, organic matter) |
+
+### 4.2 Player Interaction
+
+| Feature | Description |
+|---------|-------------|
+| **Planting** | Select crop, select field, plant in season window |
+| **Harvesting** | Harvest mature crops for yield and revenue |
+| **Grazing** | Move livestock between paddocks (rotational grazing) |
+| **Purchasing** | Buy seeds, fertilizer, equipment, animals |
+| **Dashboard** | View four scores (Profit, Soil, Biodiversity, Carbon), field states, weather forecast, finances |
+| **Decisions** | Each action affects multiple scores simultaneously — trade-offs are explicit |
+
+### 4.3 Gamification
+
+| Mechanism | Description |
+|-----------|-------------|
+| **Score System** | Four scores: Profit (0–100), Soil Health (0–100), Biodiversity (0–100), Carbon (0–100) |
+| **Missions/Goals** | Objectives like "reach Soil Health 70", "maintain Profit > 40 for 3 seasons" |
+| **Seed Bank** | Unlock heirloom varieties with unique traits (drought tolerance, fast growth, nitrogen fixation) |
+| **Game Over** | Profit collapses below threshold OR Soil Health degrades beyond recovery |
+| **Win Condition** | Survive N seasons with all four scores above threshold |
+
+## 5. Non-Functional Requirements
+
+| Requirement | Specification |
+|-------------|---------------|
+| **Platform** | Webapp, runs in browser |
+| **Framework** | Next.js (React), frontend exclusively JavaScript/TypeScript |
+| **Rendering** | 2D top-down, HTML5 Canvas |
+| **Containerization** | Docker + Docker Compose |
+| **Interactivity** | Player must significantly influence the simulation |
+| **Domain fidelity** | Real entities, processes, constraints modeled faithfully |
+| **Fantasy element** | Limited — heritage seed bank with real agronomic traits only |
+| **Performance** | 60 FPS canvas rendering, simulation updates per in-game day |
+
+## 6. Out of Scope
+
+- Multiplayer / online leaderboards
+- 3D graphics
+- Mobile native app (webapp only)
+- Real-world IoT integration
+- Complex financial modeling beyond the scope of a serious game
+
+## 7. Success Criteria (Evaluation)
+
+| Criterion | How Measured |
+|-----------|--------------|
+| Co-development quality | GitHub milestones, docs, decision records, clean repo structure |
+| Domain fidelity | Accuracy of soil, crop, livestock, weather models |
+| Simulation complexity | Number of interacting systems and trade-offs |
+| Score adequacy | Four scores meaningfully reflect domain specifics |
+| Report | 2-3 page PDF in `/rapport/` |
+| Demo video | 90–120s, online, URI in report |
+
+## 8. Constraints
+
+- **No `claude.md`** or traces of other AI harnesses in the repo (OpenCode only)
+- **Repo naming:** `2026_4AFISE_CODEV_TRABELSI`
+- **Teacher access:** `manumoi` invited with read access
+- **Deadlines:** Repo + invite before 14 Dec 23:59; final submission 28 Dec 2026 23:59
+- **Workload:** ~30–40 hours minimum per student
+
+## 9. Co-Development Artifacts (for traceability)
+
+| Artifact | Location | Purpose |
+|----------|----------|---------|
+| PRD | `/PRD.md` | Product purpose, features, success criteria |
+| Domain Model | `/docs/domain-model.md` | Entities, processes, constraints |
+| Architecture Decisions | `/docs/architecture-decisions.md` | ADRs for tech stack and design |
+| Scoring System | `/docs/scoring-system.md` | Four-score formula and trade-offs |
+| Project Report | `/rapport/rapport.pdf` | 2-3 pages, game rules, controls, domain model, scoring, co-dev practices |
+| Demo Video | Online (URI in report) | 90–120s with audio explanations |
