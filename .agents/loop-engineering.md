@@ -19,7 +19,7 @@ Plan → Implement → Test → Feedback → Refine → (back to Plan)
 
 ### 2. Implement
 - Agent works within its scoped files only
-- Follow `skills/*` procedures
+- Follow `.agents/skills/*` procedures
 - Small, reviewable changes (no bulk generation)
 - Commit with descriptive message
 
@@ -46,12 +46,12 @@ Plan → Implement → Test → Feedback → Refine → (back to Plan)
 
 | Milestone | Plan | Implement | Test | Feedback | Refine | Status |
 |-----------|------|-----------|------|----------|--------|--------|
-| M1: Foundation | ✅ | ✅ | ⏳ | ⏳ | ⏳ | In progress |
-| M2: Domain Core | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | Pending |
-| M3: Simulation Logic | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | Pending |
-| M4: Player Interaction | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | Pending |
-| M5: Gamification | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | Pending |
-| M6: Polish & Report | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | Pending |
+| M1: Foundation | ✅ | ✅ | ✅ | ✅ | ✅ | Complete |
+| M2: Domain Core | ✅ | ✅ | ✅ | ✅ | ✅ | Complete |
+| M3: Simulation Logic | ✅ | ✅ | ✅ | ✅ | ✅ | Complete — 51/51 tests passing |
+| M4: Player Interaction | ✅ | ✅ | 🟡 | 🟡 | 🟡 | Base UI complete; actions missing |
+| M5: Gamification | ✅ | ⏳ | ⏳ | ⏳ | ⏳ | Pending |
+| M6: Polish & Report | ✅ | ⏳ | ⏳ | ⏳ | ⏳ | Pending |
 
 ---
 

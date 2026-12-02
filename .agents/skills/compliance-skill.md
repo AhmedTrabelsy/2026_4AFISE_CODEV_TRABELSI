@@ -1,10 +1,10 @@
 # Skill: Compliance (Good Practices)
 
 ## Trigger
-Invoke after QA Agent approves tests and before Release Agent checks. Verifies that all work adheres to course documentation and project standards.
+Invoke after implementation and QA, before the final merge/push decision. Verifies that the work adheres to course documentation, PRD/ADRs, and repository standards.
 
 ## Scope
-Files: `PRD.md`, `docs/*`, `skills/*`, `AGENTS.md`, plus cross-cutting review of all changed files
+Files: `PRD.md`, `docs/*`, `.agents/*`, plus a cross-cutting review of all changed files.
 
 ## Input
 - Completed feature branch or commit
@@ -28,6 +28,7 @@ Files: `PRD.md`, `docs/*`, `skills/*`, `AGENTS.md`, plus cross-cutting review of
 | Domain-Driven | Code structured around domain concepts | ☐ |
 | No slop | No duplicated abstractions, speculative complexity, unreviewed bulk | ☐ |
 | No `claude.md` | Only OpenCode harness traces allowed | ☐ |
+| Agent knowledge centralized | Agent instructions, team, process, and skills live under `.agents/` | ☐ |
 | Deterministic | No Math.random(), no Date.now() in simulation | ☐ |
 | Deep module | Simple interface, hidden complexity | ☐ |
 | Orthogonality | Changes in one concern don't affect others | ☐ |
@@ -37,11 +38,11 @@ Files: `PRD.md`, `docs/*`, `skills/*`, `AGENTS.md`, plus cross-cutting review of
 - Reference specific lines and files in feedback
 - Do not approve code you cannot explain
 - Reject code with documentation gaps
-- This is a systematic check, not a substitute for Lead review
+- This is a systematic check performed by the Lead or a delegated reviewer; it does not replace human accountability
 
 ## Example
 ```
 Input:  New crop variety added to simulation
 Output: Compliance report — ADR-009 (deep module) followed, no claude.md, SOLID respected
-Verify:  All checkboxes passed, Release Agent notified
+Verify:  All checkboxes passed, QA and Lead notified
 ```

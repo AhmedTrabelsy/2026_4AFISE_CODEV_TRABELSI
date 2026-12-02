@@ -28,13 +28,13 @@ Built as part of the **Human–AI Co-development** course project (ENSIM / Le Ma
 ## 📁 Repository Structure
 
 ```
+/.agents/                 # EVERYTHING AGENT-RELATED (instructions, team, skills, process)
+/docs/                    # Domain & architecture docs (domain model, ADRs, scoring)
 /rapport/                 # Project report (PDF, 2-3 pages)
-/docs/                    # Durable project knowledge (PRD, domain model, ADRs, scoring)
 /src/                     # Application source code
   /app/                   # Next.js App Router
   /components/            # React components (game canvas, HUD, controls)
   /lib/                   # Simulation engine (soil, crops, livestock, weather, economy)
-  /types/                 # TypeScript type definitions
 .github/workflows/        # CI pipeline
 Dockerfile
 docker-compose.yml
@@ -47,6 +47,7 @@ This project follows a **human–AI co-development cycle**:
 - **Spec-driven development:** PRD and domain model written before implementation
 - **Iterative milestones:** GitHub Milestones structure the work (M1–M6)
 - **Architecture decisions documented:** Every significant choice recorded in `/docs/architecture-decisions.md`
+- **Agent knowledge centralized:** Everything about agents lives in `/.agents/` (instructions, team, skills, process)
 - **Tests first:** TDD approach where practical
 - **No unreviewed bulk generation:** Small, reviewable changes only
 

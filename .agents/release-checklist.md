@@ -1,14 +1,14 @@
 # Pre-Push Release Checklist
 
 **Project:** Terre & Troupeau  
-**Owner:** Release Agent  
-**Status:** Template v1.0
+**Owner:** Lead (manual gate — Release Agent was never spawned)
+**Status:** Template v1.1
 
 ---
 
 ## Purpose
 
-Final quality gate before any `git push` to GitHub. The Release Agent completes this checklist for every commit intended for push. No push occurs without all items checked.
+Final quality gate before any `git push` to GitHub. The Lead completes this checklist for every commit intended for push. No push occurs without all items checked.
 
 ---
 
@@ -32,7 +32,8 @@ Final quality gate before any `git push` to GitHub. The Release Agent completes 
 - [ ] `docs/architecture-decisions.md` has ADRs for all significant choices
 - [ ] `docs/domain-model.md` matches actual domain entities/processes
 - [ ] `docs/scoring-system.md` matches actual score formulas
-- [ ] `docs/agent-team.md` current with team structure
+- [ ] `.agents/agent-team.md` current with team structure
+- [ ] All agent knowledge is under `.agents/` (no root `skills/`, no agent docs in `/docs/`)
 
 ### 5. Code Quality
 - [ ] No `claude.md` or other AI harness traces
@@ -47,9 +48,9 @@ Final quality gate before any `git push` to GitHub. The Release Agent completes 
 - [ ] Branch is up to date with main
 
 ### 7. Agent Chain
-- [ ] Lead structure + compliance review completed (Code Structure / Compliance agents fired — not real)
+- [ ] Lead structure + compliance review completed using `.agents/skills/code-structure-skill.md` and `.agents/skills/compliance-skill.md`
 - [ ] QA Agent approved
-- [ ] Lead final approval (Release Agent fired — not real)
+- [ ] Lead final release approval using `.agents/skills/release-skill.md`
 
 ---
 
@@ -64,6 +65,6 @@ Final quality gate before any `git push` to GitHub. The Release Agent completes 
 
 ## Release Log
 
-| Date | Commit | Milestone | Decision | Release Agent |
-|------|--------|-----------|----------|---------------|
+| Date | Commit | Milestone | Decision | Approved by |
+|------|--------|-----------|----------|-------------|
 | | | | | |

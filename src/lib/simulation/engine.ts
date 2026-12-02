@@ -18,7 +18,7 @@ const DAYS_PER_SEASON = 30
 // ============================================================================
 
 // Nitrogen cycle
-const NITROGEN_MINERALIZATION_RATE = 0.4   // N released per OM point per day
+const NITROGEN_MINERALIZATION_RATE = 0.05  // N released per OM point per day (kept below crop demand)
 const NITROGEN_LEACHING_FRACTION = 0.25    // fraction of N lost during heavy rain
 const HARVEST_NITROGEN_REMOVAL = 5         // N removed at harvest
 const HARVEST_RESIDUE_OM = 5               // OM added from crop residues at harvest
@@ -32,7 +32,7 @@ const OM_FALLOW_LOSS = 1                   // OM lost per day on bare fallow soi
 
 // Water system
 const MOISTURE_NATURAL_LOSS = 2            // base moisture lost per day
-const MOISTURE_OM_RETENTION_BONUS = 0.5    // moisture loss reduced per OM point
+const MOISTURE_OM_RETENTION_BONUS = 0.02   // absolute moisture loss reduced per OM point
 const MOISTURE_DROUGHT_EXTRA_LOSS = 15     // extra moisture lost during drought
 const MOISTURE_HEAVY_RAIN_GAIN = 25        // moisture gained during heavy rain
 const MOISTURE_IRRIGATION_GAIN = 20        // moisture gained per irrigation
@@ -211,17 +211,17 @@ function updateField(field: Field, farm: Farm): Field {
     next = updateCrop(next, farm)
   }
 
-  // 2. Apply weather event effects
+  // 2. Water / moisture dynamics (natural loss before weather adds rain)
+  next = updateWater(next, farm)
+
+  // 3. Apply weather event effects
   next = applyWeatherToField(next, farm)
 
-  // 3. Soil nitrogen cycle (mineralization, leaching, fixation)
+  // 4. Soil nitrogen cycle (mineralization, leaching, fixation)
   next = updateNitrogenCycle(next, farm)
 
-  // 4. Organic matter dynamics
+  // 5. Organic matter dynamics
   next = updateOrganicMatter(next, farm)
-
-  // 5. Water / moisture dynamics
-  next = updateWater(next, farm)
 
   // 6. Biodiversity dynamics
   next = updateBiodiversity(next, farm)

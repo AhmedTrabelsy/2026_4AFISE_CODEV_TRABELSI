@@ -1,14 +1,14 @@
 # Skill: Code Structure
 
 ## Trigger
-Invoke after Domain/Frontend Agent implements a feature and before QA Agent tests. Verifies file organization, layer boundaries, and import rules.
+Invoke after Domain/Frontend Agent implements a feature and before QA Agent tests. Verifies file organization, layer boundaries, import rules, and centralized agent knowledge.
 
 ## Scope
-Files: `/src/` — all source code organization
+Files: `/src/` and repository root layout.
 
 ## Input
 - New or modified source files
-- Related ADRs (ADR-003 Clean Architecture, ADR-008 Deep Modules, ADR-010 Orthogonality)
+- Related ADRs (ADR-003 Clean Architecture, ADR-009 Deep Modules, ADR-010 Orthogonality)
 - Agent team scopes
 
 ## Output
@@ -24,6 +24,7 @@ Files: `/src/` — all source code organization
 | Naming conventions | Consistent file/function/variable names | ☐ |
 | Deep module | Simulation exports minimal public API | ☐ |
 | File organization | Files in correct directories per scope | ☐ |
+| Agent knowledge centralized | Everything agent-related lives under `.agents/` (no root `skills/` or scattered agent docs) | ☐ |
 | Agent scope | No agent edited another agent's domain files | ☐ |
 | Type safety | TypeScript strict mode, no `any` where avoidable | ☐ |
 | Export clarity | `index.ts` exports are clean and intentional | ☐ |
@@ -32,6 +33,7 @@ Files: `/src/` — all source code organization
 - Domain layer (`/src/lib/simulation/`): pure TypeScript, zero React/Canvas
 - Presentation layer (`/src/components/`): React + Canvas only
 - Adapter layer (`/src/app/`): Next.js pages, state lifting
+- Agent layer (`/.agents/`): instructions, team roster, process docs, skills
 - Imports: absolute paths (`@/lib/simulation`) preferred over relative
 
 ## Example

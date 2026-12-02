@@ -119,7 +119,7 @@ This section is maintained by the Doc Agent and updated as the Domain Agent and 
 |-----------|-------|--------|----------------------|
 | **M1: Foundation** | Repo setup, Docker + Next.js scaffold, CI | ✅ Done | GitHub repo (`2026_4AFISE_CODEV_TRABELSI`), `Dockerfile`, `docker-compose.yml`, Next.js App Router, Tailwind, Vitest CI workflow, `.gitignore` |
 | **M2: Domain Core** | Entity system, time/season engine | ✅ Done | Domain types (`types.ts`), immutable pure engine (`engine.ts`), day/season advancement, crop varieties, 3 fields initial farm |
-| **M3: Simulation Logic** | Crop growth, livestock, soil, weather | ✅ Done | Nitrogen cycle, organic matter, water system, rotational grazing + overgrazing, weather events (frost/heatwave/heavy rain/drought), biodiversity, carbon sequestration; ~60 Vitest tests |
+| **M3: Simulation Logic** | Crop growth, livestock, soil, weather | ✅ Done | Nitrogen cycle, organic matter, water system, rotational grazing + overgrazing, weather events (frost/heatwave/heavy rain/drought), biodiversity, carbon sequestration; 51/51 Vitest tests passing |
 | **M4: Player Interaction** | Canvas UI, controls, dashboard | 🟡 Partial | HTML5 Canvas field/livestock rendering, HUD (4 scores + treasury + date + weather), controls (next day, plant, harvest, move paddock, messages). Missing: fertilize/irrigate/cover crop/hedgerow UI buttons |
 | **M5: Gamification** | 4-score system, missions, seed bank | ⬜ Planned | `engine.calculateScores()` provides 4-score calculation; missions, win/lose conditions, seed bank unlocks still to implement |
 | **M6: Polish & Report** | Docker finalization, rapport PDF, video | ⬜ Planned | — |
@@ -132,4 +132,4 @@ This section is maintained by the Doc Agent and updated as the Domain Agent and 
 - **Equipment:** tractor & seeder (owned), irrigation (not yet owned)
 - **Canvas view:** top-down 2D — fields as circles, crop progress bars, livestock dots, sky background
 - **Controls:** advance day, plant a variety on a field, harvest a mature field, in-game message feedback
-- **Tests:** Vitest suite covering farm creation, season advance, planting (incl. season rejection), harvesting, score ranges (0–100)
+- **Tests:** 51 deterministic Vitest tests covering farm creation, season advance, planting (incl. season rejection), harvesting, nitrogen cycle, organic matter, water/moisture, weather events, rotational grazing, biodiversity, carbon, player actions, and score effects

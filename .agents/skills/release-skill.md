@@ -1,16 +1,16 @@
 # Skill: Release (Pre-push Quality Gate)
 
 ## Trigger
-Invoke after Compliance Agent approves. Final gatekeeper before any push to GitHub.
+Invoke after the Lead's compliance review and QA approval. Final gate before any push to GitHub.
 
 ## Scope
-All files changed in the pending commit/PR
+All files changed in the pending commit/PR.
 
 ## Input
-- Approved changes from Compliance Agent
+- Approved changes from the Lead's compliance review
 - QA test results
 - CI pipeline status
-- Release checklist (`docs/release-checklist.md`)
+- Release checklist (`.agents/release-checklist.md`)
 
 ## Output
 - Release decision: Approved for Push / Blocked
@@ -26,19 +26,20 @@ All files changed in the pending commit/PR
 | CI green | GitHub Actions workflow passing | ☐ |
 | Commit message | Descriptive, milestone-referenced | ☐ |
 | No `claude.md` | Confirmed absent | ☐ |
+| Agent knowledge centralized | Everything agent-related is under `.agents/` | ☐ |
 | Docs updated | PRD, ADRs current with changes | ☐ |
 | Milestone tracked | GitHub Milestone updated | ☐ |
-| Agent chain complete | All 5 preceding agents approved | ☐ |
+| Agent chain complete | Lead review complete and QA approved | ☐ |
 
 ## Conventions
-- Only the Release Agent can authorize a push
+- The Lead authorizes the push after this checklist passes
 - If any check fails, the work returns to the implementer
 - Release decisions are documented in git commit messages
 - This is the final quality gate — no bypass
 
 ## Example
 ```
-Input:  M2 Domain Core complete, all agents approved
+Input:  M2 Domain Core complete, Lead review and QA approved
 Output: Release decision — Approved for Push
-Verify:  All 8 checklist items passed, git push authorized
+Verify:  All checklist items passed, git push authorized
 ```

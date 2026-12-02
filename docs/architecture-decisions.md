@@ -167,7 +167,7 @@ Use React state for UI/dashboard/controls state, and a closed-loop simulation st
 
 ### Decision
 
-Preserve project knowledge in standard markdown files (`PRD.md`, `/docs/*`, `README.md`) rather than AI agent configuration files.
+Preserve project knowledge in standard markdown files. Domain and architecture knowledge lives in `/docs/*` + `PRD.md`; all agent-related knowledge is centralized in `/.agents/*`. No AI agent configuration files outside `.agents/`.
 
 ### Rationale
 
@@ -179,7 +179,7 @@ Preserve project knowledge in standard markdown files (`PRD.md`, `/docs/*`, `REA
 ### Consequences
 
 - No `claude.md`, `.cursor/`, or similar agent config files in the repo
-- All architectural and domain knowledge lives in `/docs/` and root-level markdown
+- Architectural and domain knowledge lives in `/docs/` and root-level markdown; all agent knowledge is centralized in `/.agents/`
 - GitHub Milestones track iterative progress (visible trace of co-development)
 
 ---

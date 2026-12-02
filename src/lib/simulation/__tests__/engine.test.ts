@@ -84,7 +84,7 @@ describe('Simulation Engine — M1 Foundation', () => {
   })
 
   it('planting in incompatible season throws', () => {
-    const farm = { ...createInitialFarm('Test Farm'), season: 'winter' }
+    const farm: Farm = { ...createInitialFarm('Test Farm'), season: 'winter' }
     expect(() => plantCrop(farm, 'field-1', 'maize')).toThrow()
   })
 
@@ -166,7 +166,7 @@ describe('M2 — Soil Nitrogen Cycle', () => {
   it('heavy rain leaches nitrogen compared to no rain', () => {
     const farm = createInitialFarm('Test Farm')
 
-    const farmWithRain = {
+    const farmWithRain: Farm = {
       ...farm,
       season: 'autumn' as Season,
       day: 20,
@@ -175,7 +175,7 @@ describe('M2 — Soil Nitrogen Cycle', () => {
     const withRain = advanceDay(farmWithRain)
     const nWithRain = getField(withRain, 'field-1')!.soil.nitrogen
 
-    const farmWithoutRain = {
+    const farmWithoutRain: Farm = {
       ...farm,
       season: 'autumn' as Season,
       day: 20,
@@ -310,7 +310,7 @@ describe('M2 — Water System', () => {
 
   it('drought causes severe moisture loss', () => {
     const farm = createInitialFarm('Test Farm')
-    const farmWithDrought = {
+    const farmWithDrought: Farm = {
       ...farm,
       season: 'summer' as Season,
       day: 10,
@@ -324,7 +324,7 @@ describe('M2 — Water System', () => {
 
   it('heavy rain increases moisture', () => {
     const farm = createInitialFarm('Test Farm')
-    const farmWithRain = {
+    const farmWithRain: Farm = {
       ...farm,
       season: 'autumn' as Season,
       day: 20,
@@ -372,7 +372,7 @@ describe('M2 — Water System', () => {
         f.id === 'field-1' ? { ...f, soil: { ...f.soil, moisture: 100 } } : f
       ),
     }
-    const withRain = {
+    const withRain: Farm = {
       ...farm,
       season: 'autumn' as Season,
       day: 20,
@@ -392,7 +392,7 @@ describe('M2 — Weather Events', () => {
         fd.id === 'field-1' ? { ...fd, crop: { ...fd.crop!, health: 100 } } : fd
       ),
     }
-    const farmWithFrost = {
+    const farmWithFrost: Farm = {
       ...farm,
       season: 'winter' as Season,
       day: 5,
@@ -411,7 +411,7 @@ describe('M2 — Weather Events', () => {
         fd.id === 'field-1' ? { ...fd, crop: { ...fd.crop!, health: 100, waterStress: 0 } } : fd
       ),
     }
-    const farmWithHeat = {
+    const farmWithHeat: Farm = {
       ...farm,
       season: 'summer' as Season,
       day: 15,
@@ -429,7 +429,7 @@ describe('M2 — Weather Events', () => {
 
   it('heavy rain increases compaction', () => {
     const farm = createInitialFarm('Test Farm')
-    const farmWithRain = {
+    const farmWithRain: Farm = {
       ...farm,
       season: 'autumn' as Season,
       day: 20,
@@ -443,7 +443,7 @@ describe('M2 — Weather Events', () => {
 
   it('drought reduces livestock health', () => {
     const farm = farmWithLivestock()
-    const farmWithDrought = {
+    const farmWithDrought: Farm = {
       ...farm,
       season: 'summer' as Season,
       day: 10,

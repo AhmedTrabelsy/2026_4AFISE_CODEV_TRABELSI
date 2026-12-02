@@ -12,7 +12,8 @@ export {
   addHedgerow,
   calculateScores,
   getWeatherForSeason,
-}
+} from './engine'
+
 export type {
   Farm,
   Field,
@@ -23,4 +24,4 @@ export type {
   SoilState,
   Animal,
   Equipment,
-}
+} from './types'

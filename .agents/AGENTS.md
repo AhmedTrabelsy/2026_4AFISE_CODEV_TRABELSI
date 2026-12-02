@@ -15,7 +15,7 @@ This file guides AI agents working on this repository. It is **not** `claude.md`
 2. **Clean Architecture** — Dependencies point inward toward core business rules. Simulation layer (`/src/lib/simulation/`) has ZERO React/Canvas dependencies.
 3. **Domain-Driven Development** — Software structured around agricultural domain concepts (fields, soil, crops, livestock, weather).
 4. **SOLID principles** — Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion.
-5. **Spec-driven development** — PRD.md and docs/ guide implementation. Do not over-specify.
+5. **Spec-driven development** — `PRD.md` and `/docs/` guide product/domain implementation; `.agents/` guides agent work. Do not over-specify.
 6. **TDD** — Tests written before or alongside implementation.
 7. **Loop engineering** — Plan → Implement → Test → Feedback → Refine cycles.
 8. **No slop** — Small, reviewable changes. Reject duplicated abstractions, speculative complexity, unreviewed bulk generation.
@@ -24,8 +24,8 @@ This file guides AI agents working on this repository. It is **not** `claude.md`
 
 ## Repository Structure
 ```
-/skills/              # Reusable agent skills (triggers, inputs, outputs, verification)
-/docs/                # Durable project knowledge (PRD, domain model, ADRs, scoring, agent-team)
+/.agents/             # EVERYTHING AGENT-RELATED (instructions, team, skills, process)
+/docs/                # Domain & architecture docs (domain model, ADRs, scoring)
 /rapport/             # Project report (PDF, 2-3 pages)
 /src/lib/simulation/  # DOMAIN LAYER — pure TypeScript, testable
 /src/components/      # PRESENTATION LAYER — React + Canvas
@@ -33,7 +33,7 @@ This file guides AI agents working on this repository. It is **not** `claude.md`
 .github/workflows/    # CI pipeline
 ```
 
-## Agent Team (Real Spawned Agents Only — see docs/agent-team.md)
+## Agent Team (Real Spawned Agents Only — see .agents/agent-team.md)
 | # | Agent | Scope | Status |
 |---|-------|-------|--------|
 | 1 | Lead | Overall coordination, architecture, repo integrity, merge decisions | Active |
@@ -42,7 +42,7 @@ This file guides AI agents working on this repository. It is **not** `claude.md`
 | 4 | QA Agent | Tests, CI, determinism, quality validation | Completed |
 | 5 | Doc Agent | `/docs/`, `/rapport/`, `PRD.md` — documentation & reports | Completed |
 
-> **Note:** Compliance, Code Structure, and Release were documented but never actually spawned as real agents. The Code Structure Agent has been **fired** (2026-12-02) for failing to catch duplicate ADR-007 and dead `scoring.ts` in the current repo structure. Its checks are now performed manually by the Lead. Only real, spawned agents belong in this roster.
+> **Note:** The Code Structure Agent has been **fired** (2026-12-02) because it failed to expose the real structural mistake: agent skills and process docs were split between root `skills/` and `docs/` instead of a single `.agents/` folder. All agent knowledge is now centralized in `.agents/`. Compliance and Release were documentation-only roles, never spawned; their procedures remain reusable skills under `.agents/skills/` and are executed by the Lead. Only real, spawned agents belong in the active roster.
 
 ## Handoff Protocol (Active)
 ```
@@ -57,7 +57,7 @@ Implementer → Lead review (includes structure + compliance checks) → Merge
 
 ## Context Management (Anti-Context-Rot)
 - New session per milestone; rebuild context from docs + last commit
-- Durable knowledge in markdown (PRD.md, docs/*, skills/*, AGENTS.md)
+- Durable knowledge in markdown (`PRD.md`, `docs/*` for product/domain, `.agents/*` for agent work)
 - Partition contexts across agents — no agent edits another's scope without Lead approval
 - Checkpoint via git commits at each milestone
 

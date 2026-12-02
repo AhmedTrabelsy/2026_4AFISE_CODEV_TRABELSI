@@ -2,6 +2,8 @@
 
 Reusable procedures and domain guidance for AI agents working on this project.
 
+> **Skills are not agents.** A skill is a repeatable procedure; an agent is a spawned role with a scope and a handoff. Skills live here so the Lead or any real agent can execute them without inventing a paper teammate.
+
 Per the course best practices (Foundational Concepts, slide 22-23):
 
 > *"Skills: Reusable procedures and domain guidance. Package specialized instructions, conventions, and workflows for repeatable agent use. Good skills define triggers, inputs, outputs and verification."*
@@ -19,9 +21,9 @@ And (New AI-augmented SE, slide 11):
 | `test-writing-skill` | Write deterministic Vitest tests | New simulation function or feature added |
 | `adr-writing-skill` | Document architecture decisions | New architectural choice or trade-off |
 | `code-review-skill` | Review agent-generated code | Any code ready for merge |
-| `compliance-skill` | Enforce good practices & documentation adherence | After QA, before Release |
-| `code-structure-skill` | Enforce file organization & layer boundaries | After implementer, before QA |
-| `release-skill` | Pre-push quality gate — final approval | After Compliance, before push |
+| `compliance-skill` | Enforce good practices & documentation adherence | After QA, before final release check |
+| `code-structure-skill` | Enforce file organization, layer boundaries, and `.agents/` centralization | After implementer, before QA |
+| `release-skill` | Pre-push quality gate — final approval | After Lead compliance review, before push |
 
 ## Skill Format
 
