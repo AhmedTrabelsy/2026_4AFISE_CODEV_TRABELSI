@@ -166,8 +166,13 @@ export function advanceDay(farm: Farm): Farm {
   // Update each field: crops, soil, water, biodiversity, carbon
   next.fields = next.fields.map((field) => updateField(field, next))
 
-  // Update livestock: grazing, manure, overgrazing
-  next.livestock = next.livestock.map((animal) => updateAnimal(animal, next))
+  // Update livestock: grazing applies manure/overgrazing effects to the paddock field,
+  // and updates the animal's daysInPaddock and health
+  next.fields = next.livestock.reduce(
+    (fields, animal) => applyGrazingToField({ ...next, fields }, animal),
+    next.fields
+  )
+  next.livestock = next.livestock.map((animal) => updateAnimalState(animal, next))
 
   return next
 }
@@ -515,19 +520,17 @@ function updateCarbon(field: Field, farm: Farm): Field {
 // Livestock / rotational grazing
 // ============================================================================
 
-function updateAnimal(animal: Animal, farm: Farm): Farm {
-  // If animal has a paddock, apply grazing effects
-  if (!animal.currentPaddock) return farm
+/** Apply grazing effects (manure + overgrazing) to the paddock field. Returns updated fields. */
+function applyGrazingToField(farm: Farm, animal: Animal): Field[] {
+  if (!animal.currentPaddock) return farm.fields
 
-  const fieldId = animal.currentPaddock.id
-  const fieldIndex = farm.fields.findIndex((f) => f.id === fieldId)
-  if (fieldIndex === -1) return farm
+  const fieldIndex = farm.fields.findIndex((f) => f.id === animal.currentPaddock!.id)
+  if (fieldIndex === -1) return farm.fields
 
   const field = farm.fields[fieldIndex]
-  animal.daysInPaddock += 1
+  const daysInPaddock = animal.daysInPaddock + 1
 
-  const nextFarm = { ...farm }
-  const nextFields = [...nextFarm.fields]
+  const nextFields = [...farm.fields]
   const nextField = { ...field }
 
   // Manure adds nitrogen and organic matter
@@ -540,7 +543,7 @@ function updateAnimal(animal: Animal, farm: Farm): Farm {
   }
 
   // Overgrazing check
-  const overgrazing = animal.daysInPaddock > OVERGRAZING_THRESHOLD_DAYS
+  const overgrazing = daysInPaddock > OVERGRAZING_THRESHOLD_DAYS
   if (overgrazing) {
     nextField.soil = {
       ...nextField.soil,
@@ -548,28 +551,33 @@ function updateAnimal(animal: Animal, farm: Farm): Farm {
       organicMatter: Math.max(0, nextField.soil.organicMatter - OM_OVERGRAZE_LOSS * animal.count),
       compaction: Math.min(100, nextField.soil.compaction + OVERGRAZE_COMPACTION_GAIN * animal.count),
     }
-    nextField.biodiversityIndex = Math.max(0, nextField.biodiversityIndex - OVERGRAZE_BIODIVERSITY_LOSS * animal.count)
+    nextField.biodiversityIndex = Math.max(
+      0,
+      nextField.biodiversityIndex - OVERGRAZE_BIODIVERSITY_LOSS * animal.count
+    )
   }
 
   nextFields[fieldIndex] = nextField
-  nextFarm.fields = nextFields
+  return nextFields
+}
 
-  // Animal health affected by drought/heatwave
-  const drought = nextFarm.weatherEvents.find((e) => e.type === 'drought')
-  const heatwave = nextFarm.weatherEvents.find((e) => e.type === 'heatwave')
-  let health = animal.health
-  if (drought) health -= drought.severity / 10
-  if (heatwave) health -= heatwave.severity / 15
-  const nextAnimal = { ...animal, health: Math.max(0, Math.min(100, health)) }
+/** Update an animal's state (daysInPaddock, health) for the day. */
+function updateAnimalState(animal: Animal, farm: Farm): Animal {
+  const next = { ...animal }
 
-  // Update the animal in the livestock array
-  const livestockIndex = nextFarm.livestock.findIndex((a) => a.id === animal.id)
-  if (livestockIndex !== -1) {
-    nextFarm.livestock = [...nextFarm.livestock]
-    nextFarm.livestock[livestockIndex] = nextAnimal
+  if (next.currentPaddock) {
+    next.daysInPaddock += 1
   }
 
-  return nextFarm
+  // Animal health affected by drought/heatwave
+  const drought = farm.weatherEvents.find((e) => e.type === 'drought')
+  const heatwave = farm.weatherEvents.find((e) => e.type === 'heatwave')
+  let health = next.health
+  if (drought) health -= drought.severity / 10
+  if (heatwave) health -= heatwave.severity / 15
+  next.health = Math.max(0, Math.min(100, health))
+
+  return next
 }
 
 // ============================================================================
