@@ -19,6 +19,9 @@ And (New AI-augmented SE, slide 11):
 | `test-writing-skill` | Write deterministic Vitest tests | New simulation function or feature added |
 | `adr-writing-skill` | Document architecture decisions | New architectural choice or trade-off |
 | `code-review-skill` | Review agent-generated code | Any code ready for merge |
+| `compliance-skill` | Enforce good practices & documentation adherence | After QA, before Release |
+| `code-structure-skill` | Enforce file organization & layer boundaries | After implementer, before QA |
+| `release-skill` | Pre-push quality gate — final approval | After Compliance, before push |
 
 ## Skill Format
 

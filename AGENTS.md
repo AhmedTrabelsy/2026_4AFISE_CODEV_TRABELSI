@@ -33,21 +33,30 @@ This file guides AI agents working on this repository. It is **not** `claude.md`
 .github/workflows/    # CI pipeline
 ```
 
-## Agent Team (see docs/agent-team.md)
-| Agent | Scope |
-|-------|-------|
-| Lead | Overall coordination, architecture, repo integrity |
-| Domain Agent | `/src/lib/simulation/` |
-| Frontend Agent | `/src/components/`, `/src/app/` |
-| QA Agent | Tests, CI, quality validation |
-| Doc Agent | `/docs/`, `/rapport/`, `PRD.md` |
+## Agent Team (8 Agents — see docs/agent-team.md)
+| # | Agent | Scope |
+|---|-------|-------|
+| 1 | Lead | Overall coordination, architecture, repo integrity, merge decisions |
+| 2 | Domain Agent | `/src/lib/simulation/` — agronomic logic, deterministic simulation |
+| 3 | Frontend Agent | `/src/components/`, `/src/app/` — React, Canvas, UI |
+| 4 | QA Agent | Tests, CI, determinism, quality validation |
+| 5 | Doc Agent | `/docs/`, `/rapport/`, `PRD.md` — documentation & reports |
+| 6 | Compliance Agent | Good practices: PRD/ADR alignment, SOLID, no slop, no `claude.md` |
+| 7 | Code Structure Agent | Layer boundaries, import rules, naming, deep module interfaces |
+| 8 | Release Agent | Pre-push quality gate — final approval before push |
 
-## Handoff Protocol
-1. Agent completes task → commits with descriptive message
-2. Agent notifies Lead → summarizes changes
-3. Lead reviews against PRD/ADRs → merges or requests changes
-4. QA Agent validates → runs tests, CI
-5. Next agent starts → reads updated docs + last commit as fresh context
+## Handoff Protocol (8-Agent Chain)
+```
+Implementer (Domain/Frontend) → Code Structure → QA → Compliance → Release → Lead → Merge
+```
+
+1. **Domain/Frontend Agent** implements feature → commits with descriptive message
+2. **Code Structure Agent** reviews file organization, layer boundaries, imports → approves or requests changes
+3. **QA Agent** writes/runs tests, validates CI → approves or requests changes
+4. **Compliance Agent** checks documentation adherence, SOLID, no slop, no `claude.md` → approves or requests changes
+5. **Release Agent** runs final pre-push checks (tests green, CI passing) → approves or blocks push
+6. **Lead** reviews the full chain, makes merge decision → merges or requests changes
+7. Next agent starts → reads updated docs + last commit as fresh context
 
 ## Context Management (Anti-Context-Rot)
 - New session per milestone; rebuild context from docs + last commit
