@@ -1,2 +1,26 @@
-export { createInitialFarm, advanceDay, plantCrop, harvestField, calculateScores, getWeatherForSeason }
-export type { Farm, Field, Season, WeatherEvent, CropVariety, GameScores, SoilState, Animal, Equipment }
+export {
+  createInitialFarm,
+  advanceDay,
+  plantCrop,
+  harvestField,
+  graze,
+  movePaddock,
+  fertilize,
+  irrigate,
+  plantCoverCrop,
+  removeCoverCrop,
+  addHedgerow,
+  calculateScores,
+  getWeatherForSeason,
+}
+export type {
+  Farm,
+  Field,
+  Season,
+  WeatherEvent,
+  CropVariety,
+  GameScores,
+  SoilState,
+  Animal,
+  Equipment,
+}

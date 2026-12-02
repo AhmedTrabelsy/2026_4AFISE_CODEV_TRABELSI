@@ -43,6 +43,10 @@ export interface Field {
   waterRetention: number  // 0-100
   x: number               // canvas coordinate
   y: number               // canvas coordinate
+  lastCropVarietyId?: string   // variety last grown (rotation tracking)
+  coverCrop?: boolean          // cover crop currently active on this field
+  hedgerow?: boolean           // hedgerows/field margins present
+  tillageCount?: number        // consecutive tillage operations
 }
 
 export interface Animal {
@@ -81,6 +85,7 @@ export interface Farm {
   livestock: Animal[]
   equipment: Equipment[]
   seedBank: string[]      // unlocked variety IDs
+  weatherEvents: WeatherEvent[]  // currently active weather events
 }
 
 export interface GameScores {

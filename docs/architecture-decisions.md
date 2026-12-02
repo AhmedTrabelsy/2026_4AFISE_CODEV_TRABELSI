@@ -185,8 +185,146 @@ Preserve project knowledge in standard markdown files (`PRD.md`, `/docs/*`, `REA
 
 ---
 
+## ADR-007: Simulation Engine — Immutable Functional State
+
+**Status:** Accepted  
+**Date:** 2026-12-02
+
+### Decision
+
+The simulation engine uses **immutable, functional state updates**: every engine function (`advanceDay`, `plantCrop`, `harvestField`) receives the current `Farm` state and returns a **new** `Farm` object rather than mutating in place.
+
+### Rationale
+
+- Immutability makes the simulation deterministic and easy to reason about
+- Enables "what-if" decision previewing, replay, and undo in future milestones
+- Pure functions are directly unit testable without mocking (see `/src/lib/simulation/__tests__/engine.test.ts`)
+- React can compare state references to detect changes and re-render the UI efficiently
+- Avoids subtle bugs from shared mutable state across canvas, HUD, and controls
+
+### Alternatives Considered
+
+| Approach | Pros | Cons |
+|----------|------|------|
+| **Immutable functional (chosen)** | Deterministic, testable, React-friendly | Slightly more object copying (negligible at this scale) |
+| Mutable state (in-place updates) | Simpler imperative code | Harder to test, harder to debug, risk of unintended side effects |
+| Immutable.js / Immer library | Structured immutability | Extra dependency, more abstraction than needed |
+
+### Consequences
+
+- All engine functions are pure: same input → same output, no side effects
+- React state in `controls.tsx` holds the `Farm` and replaces it on each player action
+- Canvas re-renders whenever the `farm` prop reference changes
+- Straightforward to add replay/undo and deterministic CI testing later
+
+---
+
+## ADR-007: Simulation Engine — Immutable Functional State
+
+**Status:** Accepted  
+**Date:** 2026-12-02
+
+### Decision
+
+The simulation engine uses immutable, pure functional state — all functions take a `Farm` object and return a new `Farm` object without mutating the input.
+
+### Rationale
+
+- Pure functions are deterministic: same input → same output, enabling reliable testing
+- No side effects outside the returned Farm object
+- Straightforward to add replay/undo and deterministic CI testing later
+- Aligns with Clean Architecture — domain layer is independently testable
+
+### Consequences
+
+- All engine functions follow `(farm: Farm, ...args) => Farm` signature
+- Frontend state replaces the Farm object on each action (React state pattern)
+- No mutation of input parameters
+- Easier to reason about state transitions
+
+---
+
+## ADR-008: Branching Strategy — Trunk-Based with Feature Branches
+
+**Status:** Accepted  
+**Date:** 2026-12-02
+
+### Decision
+
+Use **trunk-based development** with short-lived feature branches. All feature branches merge into `main` via pull request with Lead review.
+
+### Rationale
+
+- Documentation (Classic SE, slide 13) recommends branching strategies for organizing parallel changes
+- Trunk-based development enables continuous integration and frequent merges
+- Feature branches isolate work-in-progress from the stable main branch
+- Simple enough for a solo developer with agent sub-team
+- GitHub Milestones track progress, branches track individual features
+
+### Consequences
+
+- `main` branch is always deployable
+- Feature branches named `feature/ms2-domain-core`, `feature/ms3-simulation-logic`, etc.
+- Pull requests require Lead review before merge
+- CI runs on all pushes and PRs
+
+---
+
+## ADR-009: Deep Modules — Simulation Engine as Deep Module
+
+**Status:** Accepted  
+**Date:** 2026-12-02
+
+### Decision
+
+Design the simulation engine (`/src/lib/simulation/`) as a **deep module** — substantial functionality behind a small, simple interface.
+
+### Rationale
+
+- Documentation (Foundational Concepts, slide 11; Classic SE, slide 11) defines deep modules as offering substantial functionality behind a small interface
+- Hides complexity of soil chemistry, nitrogen cycle, grazing, weather from the UI layer
+- UI only needs: `advanceDay()`, `plantCrop()`, `harvestField()`, `calculateScores()`
+- Reduces knowledge required from other parts of the system
+- Makes the domain layer independently testable
+
+### Consequences
+
+- Engine exports only ~6 functions (see `index.ts`)
+- Complex internal logic hidden behind simple signatures
+- Frontend agents don't need to understand soil chemistry to build UI
+- Changes to internal implementation don't break UI layer
+
+---
+
+## ADR-010: Architecture Orthogonality — Layer Separation
+
+**Status:** Accepted  
+**Date:** 2026-12-02
+
+### Decision
+
+Enforce architecture orthogonality: changes in one concern (UI, simulation, scoring) have minimal unintended effects on others.
+
+### Rationale
+
+- Documentation (Classic SE, slide 7): *"Orthogonality means designing components so that changes in one concern have minimal unintended effects on others. It encourages low coupling and clear boundaries."*
+- Clean Architecture ADR-003 establishes layer boundaries
+- Deep module ADR-009 hides implementation complexity
+- Skills define clear scopes for each agent
+
+### Consequences
+
+- UI changes never require simulation changes (and vice versa)
+- Scoring changes are isolated to `scoring.ts` and `engine.ts`
+- Agent work is partitioned — no conflicting edits
+- Each concern can evolve independently
+
+---
+
 ## Change Log
 
 | Version | Date | Author | Description |
 |---------|------|--------|-------------|
-| v1.0 | 2026-12-02 | Ahmed TRABELSI + OpenCode | Initial ADR set |
+| v1.0 | 2026-12-02 | Ahmed TRABELSI + OpenCode | Initial ADR set (ADR-001 to ADR-006) |
+| v1.1 | 2026-12-02 | Doc Agent + OpenCode | Added ADR-007 (immutable functional simulation state) |
+| v1.2 | 2026-12-02 | Ahmed TRABELSI + OpenCode | Added ADR-008 (branching), ADR-009 (deep modules), ADR-010 (orthogonality) |

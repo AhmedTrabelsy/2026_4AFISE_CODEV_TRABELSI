@@ -110,3 +110,26 @@ Most farm games reduce agriculture to a simple "plant → harvest → sell" loop
 | Scoring System | `/docs/scoring-system.md` | Four-score formula and trade-offs |
 | Project Report | `/rapport/rapport.pdf` | 2-3 pages, game rules, controls, domain model, scoring, co-dev practices |
 | Demo Video | Online (URI in report) | 90–120s with audio explanations |
+
+## 10. Implementation Status & Milestone Tracking
+
+This section is maintained by the Doc Agent and updated as the Domain Agent and Frontend Agent complete features. It keeps the PRD current with the actual state of `/src/`.
+
+| Milestone | Focus | Status | Implemented (to date) |
+|-----------|-------|--------|----------------------|
+| **M1: Foundation** | Repo setup, Docker + Next.js scaffold, CI | ✅ Done | GitHub repo (`2026_4AFISE_CODEV_TRABELSI`), `Dockerfile`, `docker-compose.yml`, Next.js App Router, Tailwind, Vitest CI workflow, `.gitignore` |
+| **M2: Domain Core** | Entity system, time/season engine | 🟡 In progress | Domain types (`src/lib/simulation/types.ts`), engine (`engine.ts`) with day/season advancement, crop varieties (`crop-varieties.ts`), initial farm state with 3 fields |
+| **M3: Simulation Logic** | Crop growth, livestock, soil, weather | ⬜ Planned | — |
+| **M4: Player Interaction** | Canvas UI, controls, dashboard | 🟡 Partial | HTML5 Canvas field/livestock rendering, HUD (4 scores + treasury + date), controls panel (next day, plant variety, harvest field, in-game messages) |
+| **M5: Gamification** | 4-score system, missions, seed bank | ⬜ Planned | `src/lib/scoring.ts` placeholder exists; `engine.calculateScores()` provides interim 4-score calculation |
+| **M6: Polish & Report** | Docker finalization, rapport PDF, video | ⬜ Planned | — |
+
+### M1 Details (complete)
+
+- **Simulation engine:** `advanceDay`, `plantCrop`, `harvestField`, `calculateScores`, `getWeatherForSeason`
+- **Crop varieties (4):** wheat, maize, legume, rapeseed — each with season compatibility, growth days, nutrient/water demand, yield, price
+- **Fields:** 3 starting parcels with independent soil state (nitrogen, organic matter, pH, compaction, moisture, carbon)
+- **Equipment:** tractor & seeder (owned), irrigation (not yet owned)
+- **Canvas view:** top-down 2D — fields as circles, crop progress bars, livestock dots, sky background
+- **Controls:** advance day, plant a variety on a field, harvest a mature field, in-game message feedback
+- **Tests:** Vitest suite covering farm creation, season advance, planting (incl. season rejection), harvesting, score ranges (0–100)
