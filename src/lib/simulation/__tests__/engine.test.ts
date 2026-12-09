@@ -11,6 +11,8 @@ import {
   plantCoverCrop,
   removeCoverCrop,
   addHedgerow,
+  purchaseEquipment,
+  purchaseLivestock,
   calculateScores,
   getWeatherForSeason,
 } from '../engine'
@@ -706,6 +708,82 @@ describe('M2 — Player Actions', () => {
 
     const withHedge = addHedgerow(farm, 'field-1')
     expect(getField(withHedge, 'field-1')!.hedgerow).toBe(true)
+  })
+})
+
+describe('M5.0 — Economy guards and purchases', () => {
+  it('plantCrop throws when treasury is too low', () => {
+    const farm = { ...createInitialFarm('Test Farm'), treasury: 99 }
+    expect(() => plantCrop(farm, 'field-1', 'wheat')).toThrow('Not enough treasury to plant (100€)')
+  })
+
+  it('irrigate throws when treasury is too low', () => {
+    const farm = {
+      ...createInitialFarm('Test Farm'),
+      treasury: 29,
+      equipment: createInitialFarm('Test Farm').equipment.map((e) =>
+        e.id === 'irrigation' ? { ...e, owned: true } : e
+      ),
+    }
+    expect(() => irrigate(farm, 'field-1')).toThrow('Not enough treasury to irrigate (30€)')
+  })
+
+  it('purchaseEquipment buys irrigation and deducts treasury', () => {
+    const farm = createInitialFarm('Test Farm')
+    const next = purchaseEquipment(farm, 'irrigation')
+    const irrigation = next.equipment.find((e) => e.id === 'irrigation')!
+
+    expect(irrigation.owned).toBe(true)
+    expect(next.treasury).toBe(farm.treasury - 500)
+    expect(farm.equipment.find((e) => e.id === 'irrigation')!.owned).toBe(false)
+  })
+
+  it('purchaseEquipment throws when already owned or treasury insufficient or unknown', () => {
+    const farm = createInitialFarm('Test Farm')
+    const bought = purchaseEquipment(farm, 'irrigation')
+    expect(() => purchaseEquipment(bought, 'irrigation')).toThrow('Equipment already owned: irrigation')
+
+    const poorFarm = { ...farm, treasury: 499 }
+    expect(() => purchaseEquipment(poorFarm, 'irrigation')).toThrow('Not enough treasury to buy irrigation (500€)')
+
+    expect(() => purchaseEquipment(farm, 'tractor')).toThrow('Unknown equipment: tractor')
+  })
+
+  it('purchaseLivestock adds cattle and sheep to target paddock and deducts cost', () => {
+    const farm = createInitialFarm('Test Farm')
+    const withCattle = purchaseLivestock(farm, 'cattle', 2, 'field-1')
+    const withSheep = purchaseLivestock(withCattle, 'sheep', 3, 'field-2')
+
+    expect(withCattle.treasury).toBe(farm.treasury - 300)
+    expect(withSheep.treasury).toBe(farm.treasury - 300 - 180)
+    expect(withSheep.livestock).toHaveLength(2)
+    expect(withSheep.livestock[0]).toMatchObject({
+      id: 'animal-1',
+      species: 'cattle',
+      count: 2,
+      health: 100,
+      daysInPaddock: 0,
+      currentPaddock: getField(withSheep, 'field-1'),
+    })
+    expect(withSheep.livestock[1]).toMatchObject({
+      id: 'animal-2',
+      species: 'sheep',
+      count: 3,
+      health: 100,
+      daysInPaddock: 0,
+      currentPaddock: getField(withSheep, 'field-2'),
+    })
+  })
+
+  it('purchaseLivestock throws on insufficient treasury, invalid count, or missing field', () => {
+    const farm = { ...createInitialFarm('Test Farm'), treasury: 100 }
+    expect(() => purchaseLivestock(farm, 'cattle', 1, 'field-1')).toThrow('Not enough treasury to buy cattle (150€)')
+    expect(() => purchaseLivestock(createInitialFarm('Test Farm'), 'sheep', 0, 'field-1')).toThrow(
+      'Livestock count must be an integer >= 1'
+    )
+    expect(() => purchaseLivestock(createInitialFarm('Test Farm'), 'sheep', 1, 'missing-field')).toThrow(
+      'Field not found: missing-field'
+    )
   })
 })
 

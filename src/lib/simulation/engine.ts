@@ -13,6 +13,17 @@ import { CROP_VARIETIES, getVariety } from './crop-varieties'
 const SEASONS: Season[] = ['spring', 'summer', 'autumn', 'winter']
 const DAYS_PER_SEASON = 30
 
+// Economy
+const SEED_COST = 100
+const IRRIGATION_COST = 30
+const EQUIPMENT_COSTS: Record<string, number> = {
+  irrigation: 500,
+}
+const LIVESTOCK_COSTS: Record<'cattle' | 'sheep', number> = {
+  cattle: 150,
+  sheep: 60,
+}
+
 // ============================================================================
 // Simulation constants
 // ============================================================================
@@ -599,6 +610,9 @@ export function plantCrop(farm: Farm, fieldId: string, varietyId: string): Farm 
   if (farm.fields[fieldIndex].crop) {
     throw new Error(`Field already has a crop`)
   }
+  if (farm.treasury < SEED_COST) {
+    throw new Error(`Not enough treasury to plant (${SEED_COST}€)`)
+  }
 
   const field = farm.fields[fieldIndex]
 
@@ -628,7 +642,7 @@ export function plantCrop(farm: Farm, fieldId: string, varietyId: string): Farm 
     coverCrop: false,
     tillageCount: (field.tillageCount || 0) + 1,
   }
-  next.treasury -= 100 // seed cost
+  next.treasury -= SEED_COST // seed cost
 
   return next
 }
@@ -736,6 +750,9 @@ export function irrigate(farm: Farm, fieldId: string): Farm {
 
   const hasIrrigation = farm.equipment.some((e) => e.id === 'irrigation' && e.owned)
   if (!hasIrrigation) throw new Error('Irrigation equipment not owned')
+  if (farm.treasury < IRRIGATION_COST) {
+    throw new Error(`Not enough treasury to irrigate (${IRRIGATION_COST}€)`)
+  }
 
   const field = farm.fields[fieldIndex]
   const next = { ...farm }
@@ -747,7 +764,7 @@ export function irrigate(farm: Farm, fieldId: string): Farm {
       moisture: Math.min(100, field.soil.moisture + MOISTURE_IRRIGATION_GAIN),
     },
   }
-  next.treasury -= 30 // irrigation cost
+  next.treasury -= IRRIGATION_COST // irrigation cost
 
   return next
 }
@@ -795,6 +812,77 @@ export function addHedgerow(farm: Farm, fieldId: string): Farm {
   }
 
   return next
+}
+
+export function purchaseEquipment(farm: Farm, equipmentId: string): Farm {
+  const cost = EQUIPMENT_COSTS[equipmentId]
+  if (cost === undefined) {
+    throw new Error(`Unknown equipment: ${equipmentId}`)
+  }
+
+  const equipmentIndex = farm.equipment.findIndex((e) => e.id === equipmentId)
+  if (equipmentIndex === -1) {
+    throw new Error(`Equipment not found: ${equipmentId}`)
+  }
+
+  const equipment = farm.equipment[equipmentIndex]
+  if (equipment.owned) {
+    throw new Error(`Equipment already owned: ${equipmentId}`)
+  }
+  if (farm.treasury < cost) {
+    throw new Error(`Not enough treasury to buy ${equipmentId} (${cost}€)`)
+  }
+
+  const next = { ...farm }
+  next.equipment = [...farm.equipment]
+  next.equipment[equipmentIndex] = {
+    ...equipment,
+    owned: true,
+  }
+  next.treasury -= cost
+
+  return next
+}
+
+export function purchaseLivestock(
+  farm: Farm,
+  species: 'cattle' | 'sheep',
+  count: number,
+  fieldId: string
+): Farm {
+  if (!Number.isInteger(count) || count < 1) {
+    throw new Error('Livestock count must be an integer >= 1')
+  }
+
+  const costPerHead = LIVESTOCK_COSTS[species]
+  if (costPerHead === undefined) {
+    throw new Error(`Unsupported livestock species: ${species}`)
+  }
+
+  const field = farm.fields.find((f) => f.id === fieldId)
+  if (!field) {
+    throw new Error(`Field not found: ${fieldId}`)
+  }
+
+  const totalCost = costPerHead * count
+  if (farm.treasury < totalCost) {
+    throw new Error(`Not enough treasury to buy ${species} (${totalCost}€)`)
+  }
+
+  const newAnimal: Animal = {
+    id: `animal-${farm.livestock.length + 1}`,
+    species,
+    count,
+    health: 100,
+    currentPaddock: field,
+    daysInPaddock: 0,
+  }
+
+  return {
+    ...farm,
+    treasury: farm.treasury - totalCost,
+    livestock: [...farm.livestock, newAnimal],
+  }
 }
 
 // ============================================================================

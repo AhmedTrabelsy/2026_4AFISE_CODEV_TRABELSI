@@ -172,6 +172,14 @@ function FieldInspector({ farm, field }: { farm: Farm; field: Field | null }) {
 
 export default function Hud({ farm, scores, selectedFieldId }: HudProps) {
   const selectedField = farm.fields.find((f) => f.id === selectedFieldId) ?? null
+  const irrigationOwned = farm.equipment.some((e) => e.id === 'irrigation' && e.owned)
+  const animalCount = farm.livestock.reduce((a, b) => a + b.count, 0)
+  const livestockSummary =
+    farm.livestock.length === 0
+      ? 'Aucun troupeau'
+      : farm.livestock
+          .map((l) => `${l.count} ${l.species === 'cattle' ? 'bovin(s)' : l.species === 'sheep' ? 'ovin(s)' : l.species}`)
+          .join(', ')
 
   return (
     <div className="flex flex-col gap-3">
@@ -186,24 +194,36 @@ export default function Hud({ farm, scores, selectedFieldId }: HudProps) {
       </section>
 
       {/* Farm summary */}
-      <section className="panel flex items-center justify-between px-4 py-3 text-xs">
-        <div className="text-center">
-          <div className="text-base font-bold text-slate-100">{farm.fields.length}</div>
-          <div className="text-[10px] uppercase tracking-wider text-mist">parcelles</div>
-        </div>
-        <div className="h-8 w-px bg-white/10" />
-        <div className="text-center">
-          <div className="text-base font-bold text-slate-100">
-            {farm.livestock.reduce((a, b) => a + b.count, 0)}
+      <section className="panel px-4 py-3 text-xs">
+        <div className="flex items-center justify-between">
+          <div className="text-center">
+            <div className="text-base font-bold text-slate-100">{farm.fields.length}</div>
+            <div className="text-[10px] uppercase tracking-wider text-mist">parcelles</div>
           </div>
-          <div className="text-[10px] uppercase tracking-wider text-mist">animaux</div>
-        </div>
-        <div className="h-8 w-px bg-white/10" />
-        <div className="text-center">
-          <div className="text-base font-bold text-slate-100">
-            {farm.equipment.filter((e) => e.owned).length}/{farm.equipment.length}
+          <div className="h-8 w-px bg-white/10" />
+          <div className="text-center">
+            <div className="text-base font-bold text-slate-100">{animalCount}</div>
+            <div className="text-[10px] uppercase tracking-wider text-mist">animaux</div>
           </div>
-          <div className="text-[10px] uppercase tracking-wider text-mist">matériel</div>
+          <div className="h-8 w-px bg-white/10" />
+          <div className="text-center">
+            <div className="text-base font-bold text-slate-100">
+              {farm.equipment.filter((e) => e.owned).length}/{farm.equipment.length}
+            </div>
+            <div className="text-[10px] uppercase tracking-wider text-mist">matériel</div>
+          </div>
+        </div>
+        <div className="mt-3 space-y-1 border-t border-white/10 pt-2 text-[11px]">
+          <div className="flex items-center justify-between">
+            <span className="text-slate-400">Irrigation</span>
+            <span className={irrigationOwned ? 'font-semibold text-leaf-300' : 'text-slate-300'}>
+              {irrigationOwned ? 'Oui' : 'Non'}
+            </span>
+          </div>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-slate-400">Cheptel</span>
+            <span className="text-right text-slate-200">{livestockSummary}</span>
+          </div>
         </div>
       </section>
 

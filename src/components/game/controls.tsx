@@ -11,6 +11,8 @@ import {
   removeCoverCrop,
   addHedgerow,
   movePaddock,
+  purchaseEquipment,
+  purchaseLivestock,
   type Farm,
 } from '@/lib/simulation'
 import { CROP_VARIETIES } from '@/lib/simulation/crop-varieties'
@@ -304,8 +306,83 @@ export default function Controls({
           </button>
         ) : (
           <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3 text-[11px] text-mist">
-            Aucun troupeau pour l’instant. Le pâturage rotatif arrivera avec les prochaines
-            améliorations.
+            Aucun troupeau pour l’instant. Utilisez les achats ci-dessous pour démarrer un
+            élevage (sélectionnez d&apos;abord une parcelle).
+          </div>
+        )}
+      </section>
+
+      {/* Purchases */}
+      <section className="panel p-4">
+        <div className="mb-3 flex items-center justify-between">
+          <div className="section-label">Achats / Investissements</div>
+          <span className="text-[10px] text-mist">Trésorerie : {Math.round(farm.treasury)} €</span>
+        </div>
+        <div className="grid grid-cols-1 gap-1.5">
+          <ActionBtn
+            label="Acheter irrigation (500 €)"
+            icon="🚿"
+            disabled={pending || irrigationOwned}
+            title={
+              irrigationOwned
+                ? 'Irrigation déjà possédée'
+                : 'Acheter le matériel d’irrigation (500 €)'
+            }
+            onClick={() =>
+              run(
+                () => purchaseEquipment(farm, 'irrigation'),
+                'Irrigation achetée (-500 €)'
+              )
+            }
+          />
+          <ActionBtn
+            label="Acheter 2 vaches (300 €)"
+            icon="🐄"
+            disabled={pending || !selectedField}
+            title={
+              !selectedField
+                ? 'Sélectionnez une parcelle pour installer le troupeau'
+                : 'Acheter 2 vaches et les placer sur la parcelle sélectionnée (300 €)'
+            }
+            onClick={() => {
+              if (!selectedField) {
+                onNotify('Sélectionnez une parcelle avant d’acheter du bétail.', 'info')
+                return
+              }
+              run(
+                () => purchaseLivestock(farm, 'cattle', 2, selectedField.id),
+                `2 vaches achetées et placées sur la parcelle ${
+                  farm.fields.findIndex((f) => f.id === selectedField.id) + 1
+                } (-300 €)`
+              )
+            }}
+          />
+          <ActionBtn
+            label="Acheter 5 moutons (300 €)"
+            icon="🐑"
+            disabled={pending || !selectedField}
+            title={
+              !selectedField
+                ? 'Sélectionnez une parcelle pour installer le troupeau'
+                : 'Acheter 5 moutons et les placer sur la parcelle sélectionnée (300 €)'
+            }
+            onClick={() => {
+              if (!selectedField) {
+                onNotify('Sélectionnez une parcelle avant d’acheter du bétail.', 'info')
+                return
+              }
+              run(
+                () => purchaseLivestock(farm, 'sheep', 5, selectedField.id),
+                `5 moutons achetés et placés sur la parcelle ${
+                  farm.fields.findIndex((f) => f.id === selectedField.id) + 1
+                } (-300 €)`
+              )
+            }}
+          />
+        </div>
+        {!selectedField && (
+          <div className="mt-2 text-[10px] text-mist">
+            Sélectionnez une parcelle pour acheter du bétail.
           </div>
         )}
       </section>

@@ -10,6 +10,8 @@ export {
   plantCoverCrop,
   removeCoverCrop,
   addHedgerow,
+  purchaseEquipment,
+  purchaseLivestock,
   calculateScores,
   getWeatherForSeason,
 } from './engine'
