@@ -13,8 +13,8 @@ This roadmap tracks the planned milestones for **Terre & Troupeau - Regenerative
 | **M2 - Domain Core** | Entity model, time/season engine | Week 2 | ✅ Done | `types.ts`, immutable engine, day/season cycle, crop varieties, initial farm |
 | **M3 - Simulation Logic** | Agronomic simulation rules | Week 3 | ✅ Done | N/OM/water/carbon/biodiversity, weather, grazing, scoring, deterministic tests |
 | **M4 - Player Interaction** | Playable UI (Canvas + controls + HUD) | Week 4 | ✅ Done | Canvas farm view, HUD, controls wired to engine actions |
-| **M5 - Gamification** | Economy playability + missions + win/lose | Week 5 | ✅ Done | Purchases/treasury guards, missions, seed unlocks, endgame overlay/restart |
-| **M6 - Polish & Report** | Final polish, Docker validation, report/video | Week 6 | 🔄 In progress | Final balance/QA, rapport PDF, demo video, release checklist |
+| **M5 - Gamification** | Economy playability + missions + win/lose | Week 5 | Done | Purchases/treasury guards, missions, seed unlocks, endgame overlay/restart |
+| **M6 - Polish & Report** | Multi-user save, onboarding, polish, Docker, report/video | Week 6 | In progress | Profiles+saves (server API + session), title/story/character/setup/guide, Docker data volume, QA, rapport PDF, demo video |
 
 ## Detailed milestones
 
@@ -70,22 +70,26 @@ This roadmap tracks the planned milestones for **Terre & Troupeau - Regenerative
 **Related commits (main):** `2b7bb44`, `5edc688`
 
 ### M6 - Polish & Report (In progress)
-**Goal:** submission-ready delivery.
-- [ ] Final balance/UX pass
-- [ ] Docker build/run verified end-to-end
+**Goal:** a finished, multi-user, submission-ready delivery.
+- [ ] Multi-user profiles + server-side save/load (API routes, cookie session, JSON `data/` persistence) — issue #23
+- [ ] Onboarding: title/story, character selection, initial settings, in-game guide — issue #24
+- [ ] Autosave/Continue + change-user flow
+- [ ] Docker data volume + `docker compose up --build` verified end-to-end
 - [ ] CI green on final state
 - [ ] `rapport/rapport.pdf` (2-3 pages) completed
 - [ ] Demo video (90-120s) + URI in report
-- [ ] Final release checklist evidence
+- [ ] Final release checklist evidence — issue #25
 
 ## Process / traceability (teacher review)
 
-- **Branches:** milestone work is tracked on `milestone/m1-foundation` ... `milestone/m6-polish-report` (and merged to `main`).
+- **Branches:** `main` (stable) + `dev` (integration). Feature/milestone work is done on short-lived branches, then merged and deleted (one branch at a time).
 - **Pull requests:** one PR per milestone, linked to the matching GitHub Milestone.
 - **GitHub Milestones:** M1-M6 created in GitHub with descriptions and due/target tracking.
-- **Commits:** commit messages reference milestone work; see the tables above and PR descriptions for the exact commit list.
+- **Issues:** issues tracked per milestone (including encountered/fixed issues) for traceability.
+- **Commits:** commit messages reference milestone work; see the tables above and PR/issue descriptions for the exact commit list.
 
 ## Validation evidence (latest local)
-- TypeScript: `tsc --noEmit` ✅
-- Tests: `vitest` **64/64 passed** ✅
-- Production build: `next build` ✅
+- TypeScript: `tsc --noEmit` OK
+- Tests: `vitest` **64/64 passed** (pool=forks, UNC-safe)
+- Production build: `next build` OK
+- M6 features (#23-#25): in implementation

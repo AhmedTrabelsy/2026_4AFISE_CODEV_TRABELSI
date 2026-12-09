@@ -23,6 +23,19 @@ Most farm games reduce agriculture to a simple "plant → harvest → sell" loop
 
 ## 4. Core Features
 
+### 4.0 User Profile, Persistence & Onboarding (M6)
+
+| Feature | Description |
+|---------|-------------|
+| **Multi-user profiles** | Multiple local users can create/select a named profile; each profile has an isolated save |
+| **Server-side persistence** | Farm state is saved/loaded via Next.js API routes; saves stored server-side (JSON files under `data/`, Docker volume) |
+| **Session** | Current profile identified by an httpOnly cookie session |
+| **Autosave / Continue** | Game autosaves after key actions; returning users can Continue or start a New Game |
+| **Title & story** | Start screen with short narrative context (inherit a struggling farm, 8 years to make it regenerative) |
+| **Character selection** | Player chooses a persona (2-3 options) and farm identity; NPC advisers (agronomist, veterinarian) provide guidance flavor |
+| **Initial settings** | Farm name, difficulty (Easy/Normal/Hard = starting treasury), tutorial toggle |
+| **Guide / tutorial** | In-game guide overlay explaining goals, controls, scores, missions, win/lose; reopenable via "?" |
+
 ### 4.1 Simulation Engine (Headless)
 
 | Feature | Description |
@@ -75,11 +88,12 @@ Most farm games reduce agriculture to a simple "plant → harvest → sell" loop
 
 ## 6. Out of Scope
 
-- Multiplayer / online leaderboards
+- Real-time multiplayer networking / online leaderboards
 - 3D graphics
 - Mobile native app (webapp only)
 - Real-world IoT integration
 - Complex financial modeling beyond the scope of a serious game
+- External auth providers / passwords (local named profiles with server session are sufficient)
 
 ## 7. Success Criteria (Evaluation)
 
@@ -121,15 +135,16 @@ This section is maintained by the Doc Agent and updated as the Domain Agent and 
 | **M2: Domain Core** | Entity system, time/season engine | ✅ Done | Domain types (`types.ts`), immutable pure engine (`engine.ts`), day/season advancement, crop varieties, 3 fields initial farm |
 | **M3: Simulation Logic** | Crop growth, livestock, soil, weather | ✅ Done | Nitrogen cycle, organic matter, water system, rotational grazing + overgrazing, weather events (frost/heatwave/heavy rain/drought), biodiversity, carbon sequestration; 51/51 Vitest tests passing |
 | **M4: Player Interaction** | Canvas UI, controls, dashboard | ✅ Done | Redesigned farm dashboard: top bar (season/day/year, weather, treasury), 4-score gauges + field inspector, interactive top-down Canvas with selectable plots (crops, cover crops, hedgerows, livestock), and controls for next day, plant, harvest, irrigate, fertilize (chemical/organic), cover crop, hedgerow, move paddock, with toast feedback. Deferred to M5: purchasing/shop and seed-bank unlock UI |
-| **M5: Gamification** | 4-score system, missions, seed bank | ⬜ Planned | `engine.calculateScores()` provides 4-score calculation; missions, win/lose conditions, seed bank unlocks still to implement |
-| **M6: Polish & Report** | Docker finalization, rapport PDF, video | ⬜ Planned | — |
+| **M5: Gamification** | 4-score system, missions, seed bank | Done | Treasury guards, purchases (irrigation/livestock), missions, seed-bank progression, win/lose + endgame overlay/restart; 64/64 deterministic tests |
+| **M6: Polish & Report** | Multi-user save, onboarding, polish, Docker, rapport/video | In progress | Planned (issues #23-#25): server-side profiles+saves (API+cookie session, JSON `data/` volume), title/story/character/setup/guide onboarding, autosave+continue, Docker persistence, final QA/report/video |
 
 ### Implementation Snapshot (current)
 
 - **M1 Foundation:** GitHub repo, Docker, Next.js App Router, Tailwind, CI, PRD/docs/ADRs, `.opencode/` agent knowledge.
-- **M2/M3 Simulation:** pure immutable engine in `src/lib/simulation/` — `advanceDay`, `plantCrop`, `harvestField`, `graze`/`movePaddock`, `fertilize`, `irrigate`, `plantCoverCrop`, `removeCoverCrop`, `addHedgerow`, `calculateScores`, `getWeatherForSeason`.
+- **M2/M3/M5 Simulation:** pure immutable engine in `src/lib/simulation/` - `advanceDay`, `plantCrop`, `harvestField`, `graze`/`movePaddock`, `fertilize`, `irrigate`, `plantCoverCrop`, `removeCoverCrop`, `addHedgerow`, `calculateScores`, `getWeatherForSeason`, plus purchases/gamification (`purchaseEquipment`, `purchaseLivestock`, `evaluateMissionsAndStatus`).
 - **Crop varieties (4):** wheat, maize, legume, rapeseed — season compatibility, growth days, nutrient/water demand, yield, price.
 - **Fields:** 3 starting parcels with independent soil state (nitrogen, organic matter, pH, compaction, moisture, carbon).
-- **Equipment:** tractor & seeder (owned), irrigation (not yet owned).
-- **UI (M4 done):** redesigned farm dashboard — top bar (season/day/year, weather, treasury), 4-score gauges + field inspector sidebar, interactive top-down Canvas with selectable plots (crops, cover crops, hedgerows, livestock), action dock (next day, plant, harvest, irrigate, fertilize, cover crop, hedgerow, move paddock), toast feedback. Tailwind is loaded through the root layout (`src/app/layout.tsx`).
-- **Tests:** 51 deterministic Vitest tests covering farm creation, season advance, planting, harvesting, nitrogen cycle, organic matter, water/moisture, weather events, rotational grazing, biodiversity, carbon, player actions, and score effects.
+- **Equipment:** tractor & seeder (owned), irrigation purchasable; livestock purchasable.
+- **UI (M4+M5 done):** farm dashboard (top bar, 4-score gauges, field inspector, interactive Canvas), action dock, purchases, objectives/missions panel, season progress, endgame overlay + restart. Tailwind loaded through root layout (`src/app/layout.tsx`).
+- **M6 (planned, tracked as GitHub issues #23-#25):** multi-user profiles + server-side save/load (API/cookie session, `data/` JSON persistence), onboarding (title/story, character, initial settings, guide), Docker volume persistence + QA polish.
+- **Tests:** 64 deterministic Vitest tests covering farm creation, season advance, planting/harvest, N/OM/water/weather, grazing, biodiversity, carbon, player actions, economy/guards, missions, and win/lose rules.

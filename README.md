@@ -8,6 +8,8 @@ Built as part of the **Human“AI Co-development** course project (ENSIM / Le Ma
 
 ## Getting Started
 
+> **M6 (in progress):** multi-user profiles, server-side save/load, and onboarding (story/character/guide) are being implemented. See GitHub issues #23-#25 and `ROADMAP.md`.
+
 ### Prerequisites
 
 - **Node.js 18+** (Node 20+ recommended)
