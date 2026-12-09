@@ -79,14 +79,6 @@ export default function Controls({
     }
   }
 
-  const requireField = (): boolean => {
-    if (!selectedField) {
-      onNotify('Sélectionnez d’abord une parcelle sur la carte', 'info')
-      return false
-    }
-    return true
-  }
-
   return (
     <div className="flex flex-col gap-3">
       {/* Time */}
