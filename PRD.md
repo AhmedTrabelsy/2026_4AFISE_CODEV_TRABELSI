@@ -120,7 +120,7 @@ This section is maintained by the Doc Agent and updated as the Domain Agent and 
 | **M1: Foundation** | Repo setup, Docker + Next.js scaffold, CI | ✅ Done | GitHub repo (`2026_4AFISE_CODEV_TRABELSI`), `Dockerfile`, `docker-compose.yml`, Next.js App Router, Tailwind, Vitest CI workflow, `.gitignore` |
 | **M2: Domain Core** | Entity system, time/season engine | ✅ Done | Domain types (`types.ts`), immutable pure engine (`engine.ts`), day/season advancement, crop varieties, 3 fields initial farm |
 | **M3: Simulation Logic** | Crop growth, livestock, soil, weather | ✅ Done | Nitrogen cycle, organic matter, water system, rotational grazing + overgrazing, weather events (frost/heatwave/heavy rain/drought), biodiversity, carbon sequestration; 51/51 Vitest tests passing |
-| **M4: Player Interaction** | Canvas UI, controls, dashboard | 🟡 Partial | HTML5 Canvas field/livestock rendering, HUD (4 scores + treasury + date + weather), controls (next day, plant, harvest, move paddock, messages). Missing: fertilize/irrigate/cover crop/hedgerow UI buttons |
+| **M4: Player Interaction** | Canvas UI, controls, dashboard | ✅ Done | Redesigned farm dashboard: top bar (season/day/year, weather, treasury), 4-score gauges + field inspector, interactive top-down Canvas with selectable plots (crops, cover crops, hedgerows, livestock), and controls for next day, plant, harvest, irrigate, fertilize (chemical/organic), cover crop, hedgerow, move paddock, with toast feedback. Deferred to M5: purchasing/shop and seed-bank unlock UI |
 | **M5: Gamification** | 4-score system, missions, seed bank | ⬜ Planned | `engine.calculateScores()` provides 4-score calculation; missions, win/lose conditions, seed bank unlocks still to implement |
 | **M6: Polish & Report** | Docker finalization, rapport PDF, video | ⬜ Planned | — |
 
@@ -131,5 +131,5 @@ This section is maintained by the Doc Agent and updated as the Domain Agent and 
 - **Crop varieties (4):** wheat, maize, legume, rapeseed — season compatibility, growth days, nutrient/water demand, yield, price.
 - **Fields:** 3 starting parcels with independent soil state (nitrogen, organic matter, pH, compaction, moisture, carbon).
 - **Equipment:** tractor & seeder (owned), irrigation (not yet owned).
-- **UI (M4 partial):** top-down Canvas, HUD (4 scores + treasury + date + weather), controls (next day, plant, harvest, move paddock, messages). Missing: fertilize/irrigate/cover crop/hedgerow UI buttons.
+- **UI (M4 done):** redesigned farm dashboard — top bar (season/day/year, weather, treasury), 4-score gauges + field inspector sidebar, interactive top-down Canvas with selectable plots (crops, cover crops, hedgerows, livestock), action dock (next day, plant, harvest, irrigate, fertilize, cover crop, hedgerow, move paddock), toast feedback. Tailwind is loaded through the root layout (`src/app/layout.tsx`).
 - **Tests:** 51 deterministic Vitest tests covering farm creation, season advance, planting, harvesting, nitrogen cycle, organic matter, water/moisture, weather events, rotational grazing, biodiversity, carbon, player actions, and score effects.

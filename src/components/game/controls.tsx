@@ -1,156 +1,359 @@
 'use client'
 
-import { useState } from 'react'
-import { advanceDay, plantCrop, harvestField, type Farm } from '@/lib/simulation'
+import { useMemo, useState } from 'react'
+import {
+  advanceDay,
+  plantCrop,
+  harvestField,
+  fertilize,
+  irrigate,
+  plantCoverCrop,
+  removeCoverCrop,
+  addHedgerow,
+  movePaddock,
+  type Farm,
+} from '@/lib/simulation'
+import { CROP_VARIETIES } from '@/lib/simulation/crop-varieties'
+
+type Tone = 'ok' | 'err' | 'info'
 
 interface ControlsProps {
   farm: Farm
   onFarmChange: (nextFarm: Farm) => void
+  selectedFieldId: string | null
+  onSelectField: (id: string) => void
+  onNotify: (text: string, tone?: Tone) => void
 }
 
-const VARIETY_IDS: string[] = ['wheat', 'maize', 'legume', 'rapeseed']
+const SHORT_NAMES: Record<string, string> = {
+  wheat: 'Blé',
+  maize: 'Maïs',
+  legume: 'Légumineuse',
+  rapeseed: 'Colza',
+}
 
-export default function Controls({ farm, onFarmChange }: ControlsProps) {
-  const [message, setMessage] = useState('')
+const CROP_EMOJI: Record<string, string> = {
+  wheat: '🌾',
+  maize: '🌽',
+  legume: '🫘',
+  rapeseed: '🌻',
+}
 
-  const handleNextDay = () => {
-    const next = advanceDay(farm)
-    onFarmChange(next)
-    setMessage(
-      `Jour avancé — ${next.season.charAt(0).toUpperCase() + next.season.slice(1)}, jour ${next.day}, année ${next.year}`
-    )
-  }
+const SEASON_FR: Record<Farm['season'], string> = {
+  spring: 'Printemps',
+  summer: 'Été',
+  autumn: 'Automne',
+  winter: 'Hiver',
+}
 
-  const handlePlant = (varietyId: string) => {
-    // Select the first field without a crop, or the first field if all are empty
-    const targetField = farm.fields.find((f) => !f.crop) ?? farm.fields[0]
-    if (!targetField) {
-      setMessage('Aucun champ disponible')
-      return
-    }
+export default function Controls({
+  farm,
+  onFarmChange,
+  selectedFieldId,
+  onSelectField,
+  onNotify,
+}: ControlsProps) {
+  const [pending, setPending] = useState(false)
+
+  const selectedField = useMemo(
+    () => farm.fields.find((f) => f.id === selectedFieldId) ?? null,
+    [farm.fields, selectedFieldId]
+  )
+
+  const varieties = useMemo(() => Object.values(CROP_VARIETIES), [])
+  const tractorOwned = farm.equipment.some((e) => e.id === 'tractor' && e.owned)
+  const irrigationOwned = farm.equipment.some((e) => e.id === 'irrigation' && e.owned)
+  const hasLivestock = farm.livestock.length > 0
+  const daysToSeasonEnd = 30 - farm.day
+
+  const run = (fn: () => Farm, success: string) => {
+    setPending(true)
     try {
-      const next = plantCrop(farm, targetField.id, varietyId)
+      const next = fn()
       onFarmChange(next)
-      setMessage(`${getVarietyName(varietyId)} planté sur ${targetField.id}`)
-    } catch (e: any) {
-      setMessage(e.message)
+      onNotify(success, 'ok')
+    } catch (error) {
+      onNotify(error instanceof Error ? error.message : 'Action impossible', 'err')
+    } finally {
+      setPending(false)
     }
   }
 
-  const handleHarvest = (fieldId: string) => {
-    try {
-      const next = harvestField(farm, fieldId)
-      onFarmChange(next)
-      setMessage(`Récolte sur ${fieldId}`)
-    } catch (e: any) {
-      setMessage(e.message)
+  const requireField = (): boolean => {
+    if (!selectedField) {
+      onNotify('Sélectionnez d’abord une parcelle sur la carte', 'info')
+      return false
     }
-  }
-
-  const handleMovePaddock = () => {
-    const animal = farm.livestock.find((a) => a.currentPaddock)
-    if (!animal) {
-      setMessage('Aucun animal en pâturage à déplacer')
-      return
-    }
-    const currentPaddockId = animal.currentPaddock?.id
-    const targetField = farm.fields.find((f) => f.id !== currentPaddockId)
-    if (!targetField) {
-      setMessage('Aucun autre paddock disponible')
-      return
-    }
-    const next = { ...farm }
-    next.livestock = farm.livestock.map((a) =>
-      a.id === animal.id
-        ? { ...a, currentPaddock: targetField, daysInPaddock: 0 }
-        : a
-    )
-    onFarmChange(next)
-    setMessage(`${animal.species} (x${animal.count}) déplacé vers ${targetField.id}`)
+    return true
   }
 
   return (
-    <div className="absolute bottom-4 right-4 z-10 bg-black/80 backdrop-blur-md p-4 rounded-xl border border-white/20 w-72 shadow-2xl">
-      <div className="text-xs text-gray-300 mb-3 uppercase tracking-wider font-semibold border-b border-white/10 pb-1">
-        Contrôles
-      </div>
-
-      {/* Next Day */}
-      <div className="mb-3">
+    <div className="flex flex-col gap-3">
+      {/* Time */}
+      <section className="panel p-4">
+        <div className="mb-3 flex items-center justify-between">
+          <div className="section-label">Temps</div>
+          <span className="text-[11px] text-mist">
+            {daysToSeasonEnd} j avant {SEASON_FR[nextSeason(farm.season)]}
+          </span>
+        </div>
         <button
-          onClick={handleNextDay}
-          className="w-full bg-farm-green hover:bg-green-600 text-white py-2.5 rounded-lg text-sm font-medium transition shadow-sm flex items-center justify-center gap-1"
+          className="btn-primary w-full py-3 text-sm"
+          disabled={pending}
+          onClick={() => {
+            const next = advanceDay(farm)
+            run(
+              () => next,
+              `Jour suivant — ${SEASON_FR[next.season]}, jour ${next.day + 1}`
+            )
+          }}
         >
           <span>▶</span> Jour suivant
         </button>
-      </div>
+      </section>
 
-      {/* Plant Crop */}
-      <div className="mb-3">
-        <div className="text-xs text-gray-400 mb-2">Planter une culture</div>
-        <div className="grid grid-cols-2 gap-1.5">
-          {VARIETY_IDS.map((v) => (
-            <button
-              key={v}
-              onClick={() => handlePlant(v)}
-              disabled={!farm.fields.find((f) => !f.crop)}
-              className="bg-white/10 hover:bg-white/20 text-white py-1.5 rounded text-xs border border-white/20 transition disabled:opacity-40 disabled:cursor-not-allowed capitalize"
-            >
-              {getVarietyName(v)}
-            </button>
-          ))}
+      {/* Selected parcel */}
+      <section className="panel p-4">
+        <div className="mb-3 flex items-center justify-between">
+          <div className="section-label">Parcelle sélectionnée</div>
+          {selectedField && (
+            <span className="chip border-sun/30 py-0.5 text-sun">
+              {farm.fields.findIndex((f) => f.id === selectedField.id) + 1}
+            </span>
+          )}
         </div>
-        <div className="text-[10px] text-gray-500 mt-1">
-          Champ cible : premier champ libre
-        </div>
-      </div>
 
-      {/* Harvest */}
-      <div className="mb-3">
-        <div className="text-xs text-gray-400 mb-2">Récolter un champ</div>
-        <div className="space-y-1">
-          {farm.fields.map((f) => (
-            <button
-              key={f.id}
-              onClick={() => handleHarvest(f.id)}
-              disabled={!f.crop || f.crop.growthStage < 100}
-              className="w-full bg-white/10 hover:bg-white/20 text-white py-1.5 rounded text-xs border border-white/20 transition disabled:opacity-40 disabled:cursor-not-allowed text-left pl-2 pr-4 flex justify-between items-center"
-            >
-              <span>{f.id}</span>
-              <span className="text-[10px]">
-                {f.crop ? `🌱 ${f.crop.growthStage}%` : '—'}
-              </span>
-            </button>
-          ))}
-        </div>
-      </div>
+        {!selectedField ? (
+          <div className="rounded-xl border border-dashed border-white/15 bg-white/[0.02] p-4 text-center text-xs text-mist">
+            Aucune parcelle sélectionnée.
+            <div className="mt-2 flex flex-wrap justify-center gap-1.5">
+              {farm.fields.map((f, i) => (
+                <button
+                  key={f.id}
+                  onClick={() => onSelectField(f.id)}
+                  className="btn-ghost px-2.5 py-1 text-xs"
+                >
+                  Parcelle {i + 1}
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {/* Planting */}
+            <div>
+              <div className="mb-2 flex items-center justify-between">
+                <span className="text-xs text-slate-400">Planter</span>
+                <span className="text-[10px] text-mist">Semences · 100 €</span>
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                {varieties.map((v) => {
+                  const compatible = v.seasonCompatibility.includes(farm.season)
+                  const unlocked = farm.seedBank.includes(v.id)
+                  const busy = Boolean(selectedField.crop) || Boolean(selectedField.coverCrop)
+                  const disabled = !compatible || !unlocked || busy
+                  const reason = busy
+                    ? 'Parcelle déjà occupée'
+                    : !unlocked
+                      ? 'Variété non débloquée'
+                      : !compatible
+                        ? `Hors saison (${v.seasonCompatibility.map((s) => SEASON_FR[s]).join(', ')})`
+                        : ''
+                  return (
+                    <button
+                      key={v.id}
+                      disabled={disabled}
+                      title={reason || `Planter du ${SHORT_NAMES[v.id]}`}
+                      onClick={() =>
+                        run(
+                          () => plantCrop(farm, selectedField.id, v.id),
+                          `${SHORT_NAMES[v.id]} semé sur la parcelle ${
+                            farm.fields.findIndex((f) => f.id === selectedField.id) + 1
+                          }`
+                        )
+                      }
+                      className={`btn flex-col gap-0.5 rounded-xl border py-2 text-xs ${
+                        disabled
+                          ? 'border-white/10 bg-white/5 text-slate-500'
+                          : 'border-leaf-400/30 bg-leaf-500/10 text-leaf-300 hover:bg-leaf-500/20'
+                      }`}
+                    >
+                      <span className="text-base leading-none">{CROP_EMOJI[v.id]}</span>
+                      <span>{SHORT_NAMES[v.id]}</span>
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
 
-      {/* Move Paddock */}
-      <div className="mb-3">
-        <button
-          onClick={handleMovePaddock}
-          disabled={farm.livestock.length === 0}
-          className="w-full bg-farm-soil hover:bg-brown-600 text-white py-2 rounded-lg text-sm font-medium transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1"
-        >
-          <span>🐄</span> Déplacer paddock
-        </button>
-      </div>
+            {/* Management */}
+            <div className="grid grid-cols-2 gap-1.5">
+              <ActionBtn
+                label={selectedField.crop ? 'Récolter' : 'Récolter'}
+                icon="🧺"
+                disabled={
+                  !selectedField.crop || selectedField.crop.growthStage < 100 || pending
+                }
+                title={
+                  !selectedField.crop
+                    ? 'Aucune culture'
+                    : selectedField.crop.growthStage < 100
+                      ? 'Culture non mature'
+                      : 'Récolter la parcelle'
+                }
+                onClick={() =>
+                  run(
+                    () => harvestField(farm, selectedField.id),
+                    `Récolte effectuée sur la parcelle ${
+                      farm.fields.findIndex((f) => f.id === selectedField.id) + 1
+                    }`
+                  )
+                }
+              />
+              <ActionBtn
+                label="Irriguer"
+                icon="💧"
+                disabled={!irrigationOwned || pending}
+                title={
+                  !irrigationOwned
+                    ? 'Matériel d’irrigation non possédé'
+                    : 'Irriguer (+humidité, 30 €)'
+                }
+                onClick={() =>
+                  run(
+                    () => irrigate(farm, selectedField.id),
+                    `Parcelle irriguée (-30 €)`
+                  )
+                }
+              />
+              <ActionBtn
+                label="Engrais chim."
+                icon="🧪"
+                disabled={!tractorOwned || pending}
+                title={!tractorOwned ? 'Tracteur requis' : 'Azote +15, biodiversité −4 (80 €)'}
+                onClick={() =>
+                  run(
+                    () => fertilize(farm, selectedField.id, 'synthetic'),
+                    `Engrais chimique appliqué (-80 €)`
+                  )
+                }
+              />
+              <ActionBtn
+                label="Engrais organ."
+                icon="🌿"
+                disabled={!tractorOwned || pending}
+                title={
+                  !tractorOwned ? 'Tracteur requis' : 'Azote +8, matière organique +3 (120 €)'
+                }
+                onClick={() =>
+                  run(
+                    () => fertilize(farm, selectedField.id, 'organic'),
+                    `Engrais organique appliqué (-120 €)`
+                  )
+                }
+              />
+              <ActionBtn
+                label={selectedField.coverCrop ? 'Retirer couvert' : 'Semer couvert'}
+                icon="🍀"
+                disabled={Boolean(selectedField.crop) || pending}
+                title={
+                  selectedField.crop
+                    ? 'Impossible avec une culture en place'
+                    : 'Cultures couvertes : matière organique + carbone'
+                }
+                onClick={() =>
+                  selectedField.coverCrop
+                    ? run(
+                        () => removeCoverCrop(farm, selectedField.id),
+                        'Couvert végétal retiré'
+                      )
+                    : run(
+                        () => plantCoverCrop(farm, selectedField.id),
+                        'Couvert végétal semé'
+                      )
+                }
+              />
+              <ActionBtn
+                label={selectedField.hedgerow ? 'Haie plantée' : 'Planter haie'}
+                icon="🌳"
+                disabled={Boolean(selectedField.hedgerow) || pending}
+                title="Les haies augmentent la biodiversité"
+                onClick={() =>
+                  run(() => addHedgerow(farm, selectedField.id), 'Haie plantée en bordure')
+                }
+              />
+            </div>
+          </div>
+        )}
+      </section>
 
-      {message && (
-        <div className="mt-3 text-xs text-yellow-200 bg-yellow-900/30 p-2 rounded border border-yellow-500/30">
-          {message}
-        </div>
-      )}
+      {/* Livestock */}
+      <section className="panel p-4">
+        <div className="mb-3 section-label">Élevage</div>
+        {hasLivestock && selectedField ? (
+          <button
+            className="btn-ghost w-full py-2.5"
+            disabled={pending || farm.livestock[0].currentPaddock?.id === selectedField.id}
+            title={
+              farm.livestock[0].currentPaddock?.id === selectedField.id
+                ? 'Le troupeau est déjà sur cette parcelle'
+                : 'Déplacer le troupeau vers la parcelle sélectionnée'
+            }
+            onClick={() =>
+              run(
+                () => movePaddock(farm, farm.livestock[0].id, selectedField.id),
+                `Troupeau déplacé vers la parcelle ${
+                  farm.fields.findIndex((f) => f.id === selectedField.id) + 1
+                }`
+              )
+            }
+          >
+            🐄 Déplacer le troupeau ici
+          </button>
+        ) : (
+          <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3 text-[11px] text-mist">
+            Aucun troupeau pour l’instant. Le pâturage rotatif arrivera avec les prochaines
+            améliorations.
+          </div>
+        )}
+      </section>
+
+      {/* Legend */}
+      <div className="px-1 text-[10px] leading-relaxed text-mist">
+        Astuce : chaque action modifie plusieurs indicateurs à la fois. Cherchez l&apos;équilibre
+        entre profit, sol, biodiversité et carbone.
+      </div>
     </div>
   )
 }
 
-function getVarietyName(varietyId: string): string {
-  const names: Record<string, string> = {
-    wheat: 'Blé',
-    maize: 'Maïs',
-    legume: 'Légumineuse',
-    rapeseed: 'Colza',
-  }
-  return names[varietyId] ?? varietyId
+function nextSeason(season: Farm['season']): Farm['season'] {
+  const order: Farm['season'][] = ['spring', 'summer', 'autumn', 'winter']
+  return order[(order.indexOf(season) + 1) % order.length]
+}
+
+function ActionBtn({
+  label,
+  icon,
+  disabled,
+  title,
+  onClick,
+}: {
+  label: string
+  icon: string
+  disabled?: boolean
+  title?: string
+  onClick: () => void
+}) {
+  return (
+    <button
+      className="btn flex-col gap-0.5 rounded-xl border border-white/10 bg-white/5 py-2 text-[11px] text-slate-200 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
+      disabled={disabled}
+      title={title}
+      onClick={onClick}
+    >
+      <span className="text-base leading-none">{icon}</span>
+      <span className="text-center leading-tight">{label}</span>
+    </button>
+  )
 }

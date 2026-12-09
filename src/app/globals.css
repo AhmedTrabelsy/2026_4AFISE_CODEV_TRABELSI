@@ -2,12 +2,65 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: dark;
+}
+
+html,
 body {
   margin: 0;
   padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  height: 100%;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-color: #07110b;
 }
 
 canvas {
   display: block;
+}
+
+/* Thin, themed scrollbars for the side panels */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(134, 239, 172, 0.25) transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(134, 239, 172, 0.2);
+  border-radius: 999px;
+}
+.scroll-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(134, 239, 172, 0.35);
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-white/10 bg-pasture-900/70 shadow-panel backdrop-blur-md;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-300;
+  }
+  .section-label {
+    @apply text-[10px] font-semibold uppercase tracking-[0.16em] text-mist;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl text-sm font-semibold transition
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-leaf-400/70
+      disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply btn bg-leaf-500 text-pasture-950 hover:bg-leaf-400 active:scale-[0.985];
+  }
+  .btn-ghost {
+    @apply btn border border-white/10 bg-white/5 text-slate-200 hover:bg-white/10;
+  }
+  .btn-amber {
+    @apply btn bg-sun text-pasture-950 hover:brightness-105 active:scale-[0.985];
+  }
 }
