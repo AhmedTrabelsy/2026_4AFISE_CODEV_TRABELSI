@@ -25,6 +25,8 @@ interface ControlsProps {
   selectedFieldId: string | null
   onSelectField: (id: string) => void
   onNotify: (text: string, tone?: Tone) => void
+  /** When true, every action is disabled (game won/lost). */
+  gameOver?: boolean
 }
 
 const SHORT_NAMES: Record<string, string> = {
@@ -54,6 +56,7 @@ export default function Controls({
   selectedFieldId,
   onSelectField,
   onNotify,
+  gameOver = false,
 }: ControlsProps) {
   const [pending, setPending] = useState(false)
 
@@ -68,12 +71,12 @@ export default function Controls({
   const hasLivestock = farm.livestock.length > 0
   const daysToSeasonEnd = 30 - farm.day
 
-  const run = (fn: () => Farm, success: string) => {
+  const run = (fn: () => Farm, success: string | ((next: Farm) => string)) => {
     setPending(true)
     try {
       const next = fn()
       onFarmChange(next)
-      onNotify(success, 'ok')
+      onNotify(typeof success === 'function' ? success(next) : success, 'ok')
     } catch (error) {
       onNotify(error instanceof Error ? error.message : 'Action impossible', 'err')
     } finally {
@@ -83,28 +86,38 @@ export default function Controls({
 
   return (
     <div className="flex flex-col gap-3">
-      {/* Time */}
-      <section className="panel p-4">
-        <div className="mb-3 flex items-center justify-between">
-          <div className="section-label">Temps</div>
-          <span className="text-[11px] text-mist">
-            {daysToSeasonEnd} j avant {SEASON_FR[nextSeason(farm.season)]}
-          </span>
+      {gameOver && (
+        <div className="rounded-xl border border-sun/30 bg-sun/10 px-3 py-2 text-[11px] leading-snug text-sun">
+          ⏹️ Partie terminée — les actions sont désactivées. Utilisez « Recommencer » sur
+          l’écran de fin.
         </div>
-        <button
-          className="btn-primary w-full py-3 text-sm"
-          disabled={pending}
-          onClick={() => {
-            const next = advanceDay(farm)
-            run(
-              () => next,
-              `Jour suivant — ${SEASON_FR[next.season]}, jour ${next.day + 1}`
-            )
-          }}
-        >
-          <span>▶</span> Jour suivant
-        </button>
-      </section>
+      )}
+
+      <fieldset
+        disabled={gameOver}
+        className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0"
+      >
+        {/* Time */}
+        <section className="panel p-4">
+          <div className="mb-3 flex items-center justify-between">
+            <div className="section-label">Temps</div>
+            <span className="text-[11px] text-mist">
+              {daysToSeasonEnd} j avant {SEASON_FR[nextSeason(farm.season)]}
+            </span>
+          </div>
+          <button
+            className="btn-primary w-full py-3 text-sm"
+            disabled={pending}
+            onClick={() => {
+              run(
+                () => advanceDay(farm),
+                (next) => `Jour suivant — ${SEASON_FR[next.season]}, jour ${next.day + 1}`
+              )
+            }}
+          >
+            <span>▶</span> Jour suivant
+          </button>
+        </section>
 
       {/* Selected parcel */}
       <section className="panel p-4">
@@ -386,6 +399,8 @@ export default function Controls({
           </div>
         )}
       </section>
+
+      </fieldset>
 
       {/* Legend */}
       <div className="px-1 text-[10px] leading-relaxed text-mist">

@@ -2,6 +2,19 @@ export type Season = 'spring' | 'summer' | 'autumn' | 'winter'
 
 export type WeatherType = 'normal' | 'frost' | 'heatwave' | 'heavyRain' | 'drought'
 
+export type GameStatus = 'playing' | 'won' | 'lost'
+
+export type MissionId =
+  | 'first_harvest'
+  | 'soil_builder'
+  | 'biodiversity_guardian'
+  | 'carbon_farmer'
+  | 'regenerative_master'
+
+export interface MissionState {
+  completed: MissionId[]
+}
+
 export interface SoilState {
   nitrogen: number        // 0-100
   organicMatter: number   // 0-100
@@ -86,6 +99,12 @@ export interface Farm {
   equipment: Equipment[]
   seedBank: string[]      // unlocked variety IDs
   weatherEvents: WeatherEvent[]  // currently active weather events
+  status: GameStatus
+  missionState: MissionState
+  seasonsElapsed: number
+  consecutiveNegativeTreasurySeasons: number
+  consecutiveLowSoilSeasons: number
+  harvestCount: number
 }
 
 export interface GameScores {

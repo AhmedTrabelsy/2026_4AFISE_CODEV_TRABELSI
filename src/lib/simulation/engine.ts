@@ -7,6 +7,8 @@ import type {
   GameScores,
   Animal,
   SoilState,
+  MissionId,
+  GameStatus,
 } from './types'
 import { CROP_VARIETIES, getVariety } from './crop-varieties'
 
@@ -22,6 +24,35 @@ const EQUIPMENT_COSTS: Record<string, number> = {
 const LIVESTOCK_COSTS: Record<'cattle' | 'sheep', number> = {
   cattle: 150,
   sheep: 60,
+}
+
+// Gamification / missions (see docs/scoring-system.md)
+// Lose thresholds: negative treasury (< 0) for 3 consecutive season rollovers;
+// average soil health < 20 for 2 consecutive season rollovers; biodiversity < 10 => immediate loss on evaluation.
+// Win: survive >= 32 seasons (8 years) with all four scores > 60 and treasury > 0 at evaluation.
+const LOSE_NEGATIVE_TREASURY_SEASONS = 3
+const LOSE_LOW_SOIL_SEASONS = 2
+const LOSE_SOIL_HEALTH_THRESHOLD = 20
+const LOSE_BIODIVERSITY_THRESHOLD = 10
+const WIN_SEASONS_REQUIRED = 32
+const WIN_SCORE_THRESHOLD = 60
+const WIN_TREASURY_MIN = 0
+
+// Mission unlock mapping (deterministic, documented):
+// - first_harvest unlocks 'legume' (basic nitrogen-fixing variety)
+// - soil_builder unlocks 'maize' (higher-demand crop, unlocked once soil stewardship proven)
+// - carbon_farmer unlocks 'rapeseed' (cash crop, reward path tied to carbon stewardship)
+// - biodiversity_guardian / regenerative_master rewards are tracked as completed missions (no extra variety).
+const MISSION_SEED_UNLOCKS: Partial<Record<MissionId, string>> = {
+  first_harvest: 'legume',
+  soil_builder: 'maize',
+  carbon_farmer: 'rapeseed',
+}
+
+function assertPlaying(farm: Farm): void {
+  if (farm.status !== 'playing') {
+    throw new Error('Game is over')
+  }
 }
 
 // ============================================================================
@@ -149,8 +180,114 @@ export function createInitialFarm(name: string): Farm {
       { id: 'seeder', name: 'Semeuse', owned: true, fuelConsumption: 2, compactionImpact: 5, maintenanceCost: 100 },
       { id: 'irrigation', name: 'Irrigation', owned: false, fuelConsumption: 3, compactionImpact: 2, maintenanceCost: 150 },
     ],
-    seedBank: ['wheat', 'maize', 'legume', 'rapeseed'],
+    // Seed bank progression: start with basic wheat only.
+    // Unlocks: first_harvest -> legume, soil_builder -> maize, carbon_farmer -> rapeseed.
+    seedBank: ['wheat'],
     weatherEvents: [],
+    status: 'playing',
+    missionState: { completed: [] },
+    seasonsElapsed: 0,
+    consecutiveNegativeTreasurySeasons: 0,
+    consecutiveLowSoilSeasons: 0,
+    harvestCount: 0,
+  }
+}
+
+// ============================================================================
+// Gamification / missions
+// ============================================================================
+
+function hasMission(farm: Farm, id: MissionId): boolean {
+  return farm.missionState.completed.includes(id)
+}
+
+function completeMission(farm: Farm, id: MissionId): Farm {
+  if (hasMission(farm, id)) return farm
+  const nextCompleted = [...farm.missionState.completed, id]
+  const unlock = MISSION_SEED_UNLOCKS[id]
+  const seedBank =
+    unlock && !farm.seedBank.includes(unlock) ? [...farm.seedBank, unlock] : farm.seedBank
+  return {
+    ...farm,
+    seedBank,
+    missionState: {
+      ...farm.missionState,
+      completed: nextCompleted,
+    },
+  }
+}
+
+function withMissionProgress(farm: Farm, scores: GameScores): Farm {
+  let next = farm
+
+  if (next.harvestCount > 0) {
+    next = completeMission(next, 'first_harvest')
+  }
+  if (scores.soilHealth >= 70) {
+    next = completeMission(next, 'soil_builder')
+  }
+  if (scores.biodiversity >= 70) {
+    next = completeMission(next, 'biodiversity_guardian')
+  }
+  if (scores.carbon >= 70) {
+    next = completeMission(next, 'carbon_farmer')
+  }
+  if (
+    scores.profit > WIN_SCORE_THRESHOLD &&
+    scores.soilHealth > WIN_SCORE_THRESHOLD &&
+    scores.biodiversity > WIN_SCORE_THRESHOLD &&
+    scores.carbon > WIN_SCORE_THRESHOLD
+  ) {
+    next = completeMission(next, 'regenerative_master')
+  }
+
+  return next
+}
+
+function deriveStatus(farm: Farm, scores: GameScores): GameStatus {
+  if (farm.status !== 'playing') return farm.status
+
+  // Lose conditions (evaluated on events/season rollovers/explicit evaluation).
+  // Biodiversity collapse is immediate when evaluated.
+  if (scores.biodiversity < LOSE_BIODIVERSITY_THRESHOLD) return 'lost'
+  // Treasury below 0 for 3 consecutive season rollovers.
+  if (farm.consecutiveNegativeTreasurySeasons >= LOSE_NEGATIVE_TREASURY_SEASONS) return 'lost'
+  // Average soil health below 20 for 2 consecutive season rollovers.
+  if (farm.consecutiveLowSoilSeasons >= LOSE_LOW_SOIL_SEASONS) return 'lost'
+
+  // Win condition: survive 32 seasons (8 years) with all four scores above 60 and treasury positive.
+  const allScoresAbove60 =
+    scores.profit > WIN_SCORE_THRESHOLD &&
+    scores.soilHealth > WIN_SCORE_THRESHOLD &&
+    scores.biodiversity > WIN_SCORE_THRESHOLD &&
+    scores.carbon > WIN_SCORE_THRESHOLD
+  if (farm.seasonsElapsed >= WIN_SEASONS_REQUIRED && allScoresAbove60 && farm.treasury > WIN_TREASURY_MIN) {
+    return 'won'
+  }
+
+  return 'playing'
+}
+
+/**
+ * Evaluates mission completion and win/lose status from the current farm state.
+ * Pure and idempotent: never un-completes missions and never flips a terminal status back.
+ */
+export function evaluateMissionsAndStatus(farm: Farm): Farm {
+  if (farm.status !== 'playing') {
+    return farm
+  }
+
+  const scores = calculateScores(farm)
+  const withMissions = withMissionProgress(farm, scores)
+  const status = deriveStatus(withMissions, scores)
+
+  if (status === withMissions.status) {
+    return withMissions
+  }
+
+  return {
+    ...withMissions,
+    status,
   }
 }
 
@@ -159,16 +296,33 @@ export function createInitialFarm(name: string): Farm {
 // ============================================================================
 
 export function advanceDay(farm: Farm): Farm {
+  assertPlaying(farm)
+
   const next = { ...farm }
   next.day += 1
 
+  let rolledSeason = false
   if (next.day >= DAYS_PER_SEASON) {
     next.day = 0
+    rolledSeason = true
     const seasonIndex = SEASONS.indexOf(next.season)
     next.season = SEASONS[(seasonIndex + 1) % SEASONS.length]
     if (next.season === 'spring') {
       next.year += 1
     }
+  }
+
+  // Season rollover: increment elapsed seasons and update consecutive lose-condition counters
+  // based on current scores/treasury at the rollover moment (before daily field updates).
+  if (rolledSeason) {
+    next.seasonsElapsed = farm.seasonsElapsed + 1
+    const rolloverScores = calculateScores(next)
+    next.consecutiveNegativeTreasurySeasons =
+      next.treasury < 0 ? farm.consecutiveNegativeTreasurySeasons + 1 : 0
+    next.consecutiveLowSoilSeasons =
+      rolloverScores.soilHealth < LOSE_SOIL_HEALTH_THRESHOLD
+        ? farm.consecutiveLowSoilSeasons + 1
+        : 0
   }
 
   // Activate/deactivate seasonal weather events
@@ -185,7 +339,9 @@ export function advanceDay(farm: Farm): Farm {
   )
   next.livestock = next.livestock.map((animal) => updateAnimalState(animal, next))
 
-  return next
+  const evaluated = evaluateMissionsAndStatus(next)
+  // Ensure rollover-triggered counters are preserved (evaluate is idempotent/pure on status/missions).
+  return evaluated
 }
 
 function updateWeatherEvents(farm: Farm): WeatherEvent[] {
@@ -596,6 +752,7 @@ function updateAnimalState(animal: Animal, farm: Farm): Animal {
 // ============================================================================
 
 export function plantCrop(farm: Farm, fieldId: string, varietyId: string): Farm {
+  assertPlaying(farm)
   const variety = getVariety(varietyId)
   if (!variety) throw new Error(`Unknown variety: ${varietyId}`)
   if (!variety.seasonCompatibility.includes(farm.season)) {
@@ -648,6 +805,7 @@ export function plantCrop(farm: Farm, fieldId: string, varietyId: string): Farm 
 }
 
 export function harvestField(farm: Farm, fieldId: string): Farm {
+  assertPlaying(farm)
   const fieldIndex = farm.fields.findIndex((f) => f.id === fieldId)
   if (fieldIndex === -1) throw new Error(`Field not found: ${fieldId}`)
 
@@ -672,8 +830,9 @@ export function harvestField(farm: Farm, fieldId: string): Farm {
     },
   }
   next.treasury += revenue
+  next.harvestCount = farm.harvestCount + 1
 
-  return next
+  return evaluateMissionsAndStatus(next)
 }
 
 export function graze(farm: Farm, animalId: string, fieldId: string): Farm {

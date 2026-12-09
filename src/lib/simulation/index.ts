@@ -14,6 +14,7 @@ export {
   purchaseLivestock,
   calculateScores,
   getWeatherForSeason,
+  evaluateMissionsAndStatus,
 } from './engine'
 
 export type {
@@ -26,4 +27,7 @@ export type {
   SoilState,
   Animal,
   Equipment,
+  GameStatus,
+  MissionId,
+  MissionState,
 } from './types'

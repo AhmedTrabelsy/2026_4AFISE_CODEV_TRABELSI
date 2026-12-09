@@ -7,6 +7,8 @@ import GameCanvas from '@/components/game/canvas-game'
 import TopBar from '@/components/game/top-bar'
 import Hud from '@/components/game/hud'
 import Controls from '@/components/game/controls'
+import GameOver from '@/components/game/game-over'
+import { getGameStatus } from '@/components/game/gamification'
 
 type ToastTone = 'ok' | 'err' | 'info'
 
@@ -49,6 +51,17 @@ export default function Home() {
     return () => clearTimeout(timer)
   }, [toast])
 
+  const restart = useCallback(() => {
+    const next = createInitialFarm('Ferme de Trabelsi')
+    setFarm(next)
+    setScores(calculateScores(next))
+    setSelectedFieldId(next.fields[0]?.id ?? null)
+    setToast(null)
+  }, [])
+
+  const gameStatus = getGameStatus(farm, scores)
+  const gameOver = gameStatus !== 'playing'
+
   return (
     <div className="flex h-screen w-screen flex-col overflow-hidden bg-pasture-950 text-slate-100">
       <TopBar farm={farm} scores={scores} />
@@ -87,9 +100,13 @@ export default function Home() {
             selectedFieldId={selectedFieldId}
             onSelectField={setSelectedFieldId}
             onNotify={notify}
+            gameOver={gameOver}
           />
         </aside>
       </div>
+
+      {/* End-of-game overlay (won / lost) */}
+      <GameOver farm={farm} scores={scores} onRestart={restart} />
     </div>
   )
 }

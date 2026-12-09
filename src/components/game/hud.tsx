@@ -1,6 +1,7 @@
 'use client'
 
 import type { Farm, Field, GameScores } from '@/lib/simulation/types'
+import Objectives from './objectives'
 
 interface HudProps {
   farm: Farm
@@ -232,6 +233,9 @@ export default function Hud({ farm, scores, selectedFieldId }: HudProps) {
         <div className="section-label mb-3">Inspecteur de parcelle</div>
         <FieldInspector farm={farm} field={selectedField} />
       </section>
+
+      {/* Missions / objectives */}
+      <Objectives farm={farm} scores={scores} />
     </div>
   )
 }

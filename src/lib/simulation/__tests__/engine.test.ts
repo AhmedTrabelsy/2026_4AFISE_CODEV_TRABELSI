@@ -15,6 +15,7 @@ import {
   purchaseLivestock,
   calculateScores,
   getWeatherForSeason,
+  evaluateMissionsAndStatus,
 } from '../engine'
 import type { Farm, Field, Season, WeatherEvent } from '../types'
 
@@ -58,6 +59,14 @@ describe('Simulation Engine — M1 Foundation', () => {
     expect(farm.year).toBe(1)
     expect(farm.livestock).toEqual([])
     expect(farm.weatherEvents).toEqual([])
+    // M5.1 gamification: start with basic seed progression and playing status
+    expect(farm.status).toBe('playing')
+    expect(farm.seedBank).toEqual(['wheat'])
+    expect(farm.missionState.completed).toEqual([])
+    expect(farm.seasonsElapsed).toBe(0)
+    expect(farm.consecutiveNegativeTreasurySeasons).toBe(0)
+    expect(farm.consecutiveLowSoilSeasons).toBe(0)
+    expect(farm.harvestCount).toBe(0)
   })
 
   it('advances day and season correctly', () => {
@@ -86,7 +95,7 @@ describe('Simulation Engine — M1 Foundation', () => {
   })
 
   it('planting in incompatible season throws', () => {
-    const farm: Farm = { ...createInitialFarm('Test Farm'), season: 'winter' }
+    const farm: Farm = { ...createInitialFarm('Test Farm'), season: 'winter', seedBank: ['wheat', 'maize'] }
     expect(() => plantCrop(farm, 'field-1', 'maize')).toThrow()
   })
 
@@ -129,7 +138,7 @@ describe('Simulation Engine — M1 Foundation', () => {
 
 describe('M2 — Soil Nitrogen Cycle', () => {
   it('crop consumes nitrogen each day (higher demand crop ends with less nitrogen)', () => {
-    const farm = createInitialFarm('Test Farm')
+    const farm = { ...createInitialFarm('Test Farm'), seedBank: ['wheat', 'maize'] }
 
     // Same field, same conditions; only variety differs
     const withWheat = advanceDays(plantCrop(farm, 'field-1', 'wheat'), 5) // demand 2
@@ -141,7 +150,7 @@ describe('M2 — Soil Nitrogen Cycle', () => {
   })
 
   it('legume fixes nitrogen (net gain vs non-fixing crop)', () => {
-    const farm = createInitialFarm('Test Farm')
+    const farm = { ...createInitialFarm('Test Farm'), seedBank: ['wheat', 'legume'] }
     const f1Start = getField(farm, 'field-1')!.soil.nitrogen
 
     // 2 days: avoids nitrogen cap at 100 while still showing fixation effect
@@ -193,6 +202,7 @@ describe('M2 — Soil Nitrogen Cycle', () => {
     // Drain nitrogen: many days of maize (high demand) on a field with low OM
     let farm = {
       ...createInitialFarm('Test Farm'),
+      seedBank: ['wheat', 'maize'],
       fields: createInitialFarm('Test Farm').fields.map((f) =>
         f.id === 'field-1'
           ? { ...f, soil: { ...f.soil, nitrogen: 1, organicMatter: 0 } }
@@ -207,6 +217,7 @@ describe('M2 — Soil Nitrogen Cycle', () => {
     farm = createInitialFarm('Test Farm')
     farm = {
       ...farm,
+      seedBank: ['wheat', 'legume'],
       fields: farm.fields.map((f) =>
         f.id === 'field-1'
           ? { ...f, soil: { ...f.soil, nitrogen: 99, organicMatter: 100 } }
@@ -387,7 +398,7 @@ describe('M2 — Water System', () => {
 
 describe('M2 — Weather Events', () => {
   it('frost damages sensitive crops', () => {
-    let farm = plantCrop(createInitialFarm('Test Farm'), 'field-1', 'maize') // frostTolerance 20
+    let farm = plantCrop({ ...createInitialFarm('Test Farm'), seedBank: ['wheat', 'maize'] }, 'field-1', 'maize') // frostTolerance 20
     farm = {
       ...farm,
       fields: farm.fields.map((fd) =>
@@ -546,7 +557,7 @@ describe('M2 — Biodiversity Dynamics', () => {
   })
 
   it('crop rotation gives biodiversity bonus vs monoculture', () => {
-    const base = createInitialFarm('Test Farm')
+    const base = { ...createInitialFarm('Test Farm'), seedBank: ['wheat', 'legume'] }
 
     // Monoculture: wheat -> wheat
     let mono = plantCrop(base, 'field-1', 'wheat')
@@ -589,8 +600,11 @@ describe('M2 — Biodiversity Dynamics', () => {
       ...farm,
       fields: farm.fields.map((f) => ({ ...f, biodiversityIndex: 0 })),
     }
-    const advanced = advanceDays(farm, 10)
+    // 1 day is enough to exercise clamping; biodiversity collapse (<10) is a lose trigger now,
+    // so we only advance once and confirm clamp + terminal status.
+    const advanced = advanceDay(farm)
     expect(getField(advanced, 'field-1')!.biodiversityIndex).toBe(0)
+    expect(advanced.status).toBe('lost')
 
     farm = {
       ...createInitialFarm('Test Farm'),
@@ -598,7 +612,7 @@ describe('M2 — Biodiversity Dynamics', () => {
         f.id === 'field-1' ? { ...f, biodiversityIndex: 100, hedgerow: true } : f
       ),
     }
-    const hedged = advanceDays(addHedgerow(farm, 'field-1'), 5)
+    const hedged = advanceDay(addHedgerow(farm, 'field-1'))
     expect(getField(hedged, 'field-1')!.biodiversityIndex).toBe(100)
   })
 })
@@ -789,7 +803,7 @@ describe('M5.0 — Economy guards and purchases', () => {
 
 describe('M2 — Integrated score effects', () => {
   it('regenerative practices improve soil and carbon scores', () => {
-    let farm = createInitialFarm('Test Farm')
+    let farm = { ...createInitialFarm('Test Farm'), seedBank: ['wheat', 'legume'] }
 
     farm = plantCrop(farm, 'field-1', 'legume')
     farm = {
@@ -828,5 +842,149 @@ describe('M2 — Integrated score effects', () => {
     const scoresAfter = calculateScores(advanced)
 
     expect(scoresAfter.biodiversity).toBeLessThanOrEqual(scoresBefore.biodiversity)
+  })
+})
+
+describe('M5.1 — Gamification (missions, win/lose)', () => {
+  it('first harvest completes mission and unlocks legume (idempotent)', () => {
+    let farm = createInitialFarm('Test Farm')
+    farm = plantCrop(farm, 'field-1', 'wheat')
+    farm = {
+      ...farm,
+      fields: farm.fields.map((f) =>
+        f.id === 'field-1' ? { ...f, crop: { ...f.crop!, growthStage: 100, health: 100 } } : f
+      ),
+    }
+
+    const harvested = harvestField(farm, 'field-1')
+    expect(harvested.harvestCount).toBe(1)
+    expect(harvested.missionState.completed).toContain('first_harvest')
+    expect(harvested.seedBank).toContain('legume')
+    expect(harvested.status).toBe('playing')
+
+    // idempotent: evaluating again does not duplicate unlock/mission
+    const evaluated = evaluateMissionsAndStatus(harvested)
+    expect(evaluated.missionState.completed.filter((m) => m === 'first_harvest')).toHaveLength(1)
+    expect(evaluated.seedBank.filter((s) => s === 'legume')).toHaveLength(1)
+  })
+
+  it('soil health >= 70 completes soil_builder and unlocks maize', () => {
+    const base = createInitialFarm('Test Farm')
+    const farm: Farm = {
+      ...base,
+      fields: base.fields.map((f) => ({
+        ...f,
+        soil: { ...f.soil, nitrogen: 90, organicMatter: 90, pH: 6.5, compaction: 0, carbon: f.soil.carbon },
+      })),
+    }
+
+    const evaluated = evaluateMissionsAndStatus(farm)
+    expect(evaluated.missionState.completed).toContain('soil_builder')
+    expect(evaluated.seedBank).toContain('maize')
+  })
+
+  it('biodiversity >= 70 completes mission and carbon >= 70 unlocks rapeseed', () => {
+    const base = createInitialFarm('Test Farm')
+    const farm: Farm = {
+      ...base,
+      fields: base.fields.map((f) => ({
+        ...f,
+        biodiversityIndex: 75,
+        soil: { ...f.soil, carbon: 75 },
+      })),
+    }
+
+    const evaluated = evaluateMissionsAndStatus(farm)
+    expect(evaluated.missionState.completed).toContain('biodiversity_guardian')
+    expect(evaluated.missionState.completed).toContain('carbon_farmer')
+    expect(evaluated.seedBank).toContain('rapeseed')
+  })
+
+  it('loses when treasury is negative for 3 consecutive season rollovers', () => {
+    let farm: Farm = { ...createInitialFarm('Test Farm'), treasury: -1, day: 29 }
+
+    farm = advanceDay(farm) // rollover 1 -> seasonsElapsed 1
+    expect(farm.seasonsElapsed).toBe(1)
+    expect(farm.consecutiveNegativeTreasurySeasons).toBe(1)
+    expect(farm.status).toBe('playing')
+
+    farm = { ...farm, treasury: -1, day: 29 }
+    farm = advanceDay(farm) // rollover 2
+    expect(farm.consecutiveNegativeTreasurySeasons).toBe(2)
+    expect(farm.status).toBe('playing')
+
+    farm = { ...farm, treasury: -1, day: 29 }
+    farm = advanceDay(farm) // rollover 3 => lose
+    expect(farm.consecutiveNegativeTreasurySeasons).toBe(3)
+    expect(farm.status).toBe('lost')
+
+    // terminal: cannot advance after game over
+    expect(() => advanceDay(farm)).toThrow('Game is over')
+  })
+
+  it('loses when average soil health is below 20 for 2 consecutive season rollovers', () => {
+    const base = createInitialFarm('Test Farm')
+    // Score ~17 (N=0,OM=0,compaction=100,pH 4.0 penalty) => clearly below LOSE threshold (20) at rollover
+    const lowSoilFields = base.fields.map((f) => ({
+      ...f,
+      soil: { ...f.soil, nitrogen: 0, organicMatter: 0, pH: 4.0, compaction: 100, carbon: f.soil.carbon },
+    }))
+    let farm: Farm = { ...base, fields: lowSoilFields, day: 29 }
+
+    farm = advanceDay(farm) // rollover 1
+    expect(farm.consecutiveLowSoilSeasons).toBe(1)
+    expect(farm.status).toBe('playing')
+
+    farm = { ...farm, fields: farm.fields.map((f) => ({ ...f, soil: { ...f.soil, nitrogen: 0, organicMatter: 0, pH: 4.0, compaction: 100 } })), day: 29 }
+    farm = advanceDay(farm) // rollover 2 => lose
+    expect(farm.consecutiveLowSoilSeasons).toBe(2)
+    expect(farm.status).toBe('lost')
+  })
+
+  it('loses immediately on evaluation when biodiversity collapses below 10', () => {
+    const base = createInitialFarm('Test Farm')
+    const collapsed: Farm = {
+      ...base,
+      fields: base.fields.map((f) => ({ ...f, biodiversityIndex: 5 })),
+    }
+
+    const evaluated = evaluateMissionsAndStatus(collapsed)
+    expect(evaluated.status).toBe('lost')
+  })
+
+  it('wins when surviving 32 seasons with all scores > 60 and treasury positive', () => {
+    const base = createInitialFarm('Test Farm')
+    // Construct a stable, high-score farm. High OM/nitrogen keep soil/carbon strong.
+    const rich: Farm = {
+      ...base,
+      treasury: 15000, // profit score 100
+      seasonsElapsed: 31,
+      day: 29,
+      fields: base.fields.map((f) => ({
+        ...f,
+        biodiversityIndex: 80,
+        soil: {
+          ...f.soil,
+          nitrogen: 80,
+          organicMatter: 90,
+          pH: 6.5,
+          compaction: 10,
+          moisture: 70,
+          carbon: 80,
+        },
+      })),
+    }
+
+    // Rollover to season 32; counters update from rollover-moment scores, then daily update + evaluation runs.
+    const next = advanceDay(rich)
+    expect(next.seasonsElapsed).toBe(32)
+    const scores = calculateScores(next)
+    expect(scores.profit).toBeGreaterThan(60)
+    expect(scores.soilHealth).toBeGreaterThan(60)
+    expect(scores.biodiversity).toBeGreaterThan(60)
+    expect(scores.carbon).toBeGreaterThan(60)
+    expect(next.treasury).toBeGreaterThan(0)
+    expect(next.status).toBe('won')
+    expect(next.missionState.completed).toContain('regenerative_master')
   })
 })
