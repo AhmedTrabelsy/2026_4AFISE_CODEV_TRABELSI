@@ -36,3 +36,11 @@ yarn-error.log*
 
 # OS
 Thumbs.db
+
+# Local persisted saves (M6 multi-user)
+/data/*.json
+/data/profiles/*.json
+/data/saves/*.json
+!/data/.gitkeep
+!/data/profiles/.gitkeep
+!/data/saves/.gitkeep

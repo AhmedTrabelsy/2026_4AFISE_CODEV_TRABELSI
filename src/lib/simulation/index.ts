@@ -1,3 +1,4 @@
+export type { CreateFarmOptions } from './engine'
 export {
   createInitialFarm,
   advanceDay,
