@@ -113,11 +113,16 @@ const HEAVY_RAIN_COMPACTION_GAIN = 6
 // Farm creation
 // ============================================================================
 
-export function createInitialFarm(name: string): Farm {
+export interface CreateFarmOptions {
+  startingTreasury?: number
+}
+
+export function createInitialFarm(name: string, options: CreateFarmOptions = {}): Farm {
+  const startingTreasury = options.startingTreasury ?? 5000
   return {
     id: 'farm-1',
     name,
-    treasury: 5000,
+    treasury: startingTreasury,
     season: 'spring',
     day: 0,
     year: 1,
