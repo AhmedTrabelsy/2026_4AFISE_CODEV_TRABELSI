@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+data
+*.log
+*.tsbuildinfo
+.env
+.env*.local
+coverage
+rapport/*.aux
+rapport/*.log
+rapport/*.out
+rapport/*.toc

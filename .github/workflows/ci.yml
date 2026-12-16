@@ -21,6 +21,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Verify repo compliance & architecture
+        run: npm run verify
+
       - name: Run lint
         run: npm run lint
 

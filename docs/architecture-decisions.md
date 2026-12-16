@@ -219,29 +219,50 @@ The simulation engine uses **immutable, functional state updates**: every engine
 
 ---
 
-## ADR-008: Branching Strategy — Trunk-Based with Feature Branches
+## ADR-008: Branching Strategy — One Branch per Milestone
 
-**Status:** Accepted  
-**Date:** 2026-12-02
+**Status:** Superseded / Corrected (2026-12-16)  
+**Date:** 2026-12-02 (updated 2026-12-16)
 
 ### Decision
 
-Use **trunk-based development** with short-lived feature branches. All feature branches merge into `main` via pull request with Lead review.
+Use **one dedicated branch per milestone** (`milestone/NN-<short-name>`), synchronized 1-to-1 with `milestones/NN-<short-name>.md`, merging into `main` via non-fast-forward merge (`--no-ff`) / PR after validation and review.
 
 ### Rationale
 
-- Documentation (Classic SE, slide 13) recommends branching strategies for organizing parallel changes
-- Trunk-based development enables continuous integration and frequent merges
-- Feature branches isolate work-in-progress from the stable main branch
-- Simple enough for a solo developer with agent sub-team
-- GitHub Milestones track progress, branches track individual features
+- Course feedback and evaluation criteria require explicit, observable milestone-by-milestone traceability where **each branch is synchronized with one milestone**
+- Earlier work (M1–M5 directly on `main`, and a mixed `feat/m6-multi-user-save-onboarding` branch) violated this rule and was corrected retroactively in `milestones/README.md`
+- Isolating each milestone on its own branch keeps `main` always deployable and preserves a clear git merge graph
 
 ### Consequences
 
 - `main` branch is always deployable
-- Feature branches named `feature/ms2-domain-core`, `feature/ms3-simulation-logic`, etc.
-- Pull requests require Lead review before merge
-- CI runs on all pushes and PRs
+- Branches follow `milestone/06-multi-user-save-onboarding`, `milestone/07-repo-compliance-and-docker`, `milestone/08-rapport-and-final-release`
+- Each branch updates its corresponding `milestones/NN-*.md` with validation evidence before merging
+- CI runs on all pushes and PRs to `main`
+
+---
+
+## ADR-011: Root Harness & Packaging Hygiene
+
+**Status:** Accepted  
+**Date:** 2026-12-16
+
+### Decision
+
+Expose explicit root entrypoints (`AGENTS.md`, `opencode.json`, `.env.example`, `.dockerignore`, `scripts/verify-repo.mjs`, `milestones/`) alongside `.opencode/`.
+
+### Rationale
+
+- OpenCode expects `opencode.json` + `AGENTS.md` at repository root while detailed team skills and reports stay centralized under `.opencode/`
+- `.dockerignore` prevents copying `node_modules`, `.next`, `.git`, and local `data/` JSON files into the Docker build context (fulfilling ADR-004)
+- `scripts/verify-repo.mjs` automates compliance checks (no `claude.md`, domain layer purity, determinism, required milestone files) in local dev and CI
+
+### Consequences
+
+- `npm run verify` runs in CI before lint/typecheck/tests/build
+- `.dockerignore` is tracked in git (removed from `.gitignore`)
+- `Dockerfile` pre-creates `/app/data/profiles` and `/app/data/saves` and uses `npm ci` with `package-lock.json`
 
 ---
 

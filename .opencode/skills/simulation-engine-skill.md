@@ -38,3 +38,10 @@ Input:  "Add nitrogen fixation for legume crops"
 Output: engine.ts updated, types.ts unchanged, test added
 Verify:  npm test passes, legume crop increases soil nitrogen over time
 ```
+
+
+## Project-specific checks
+- [ ] Uses real Farm/domain types from src/lib/simulation/types.ts (no stale fields)
+- [ ] New player-facing rule reflected in scores/missions/docs when relevant
+- [ ] Record balancing/decision in ADR or milestone note when non-obvious
+
