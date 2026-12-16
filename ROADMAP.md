@@ -17,7 +17,7 @@ This roadmap tracks the planned milestones for **Terre & Troupeau - Regenerative
 | **M5 - Gamification** | Economy playability + missions + win/lose | Week 5 | ✅ Done | Purchases/treasury guards, missions, seed unlocks, endgame overlay/restart |
 | **M6 - Multi-user Save & Onboarding** | Multi-user profiles, saves, onboarding, guide | Week 6 | ✅ Done | Profiles+saves (`isFarm` & `PATCH /api/profiles` fixed), session cookie, StartScreen, GuideOverlay, storage tests |
 | **M7 - Repo Compliance & Docker** | Traceability, OpenCode config, Docker & CI hygiene | Week 6 | ✅ Done | `milestones/`, `AGENTS.md`, `opencode.json`, `.dockerignore`, `.env.example`, `scripts/verify-repo.mjs`, strict build |
-| **M8 - Rapport & Final Release** | Report PDF, demo video URI, final verification | Week 6 | In progress | `rapport/rapport.pdf` (2–3 pages), demo video (90–120s), final release checklist |
+| **M8 - Rapport & Final Release** | Report PDF, demo video URI, final verification | Week 6 | ✅ Done *(video URI pending)* | `rapport/rapport.pdf` (2–3 pages), `rapport/rapport.tex`, final release checklist |
 
 ## Detailed milestones
 
@@ -87,12 +87,12 @@ This roadmap tracks the planned milestones for **Terre & Troupeau - Regenerative
 - [x] `milestones/01..07-*.md` + one-branch-per-milestone enforcement (ADR-008/011)
 - [x] Strict Next.js build (typecheck + lint active during `next build`)
 
-### M8 - Rapport & Final Release (In progress)
+### M8 - Rapport & Final Release (Done — video URI pending)
 **Goal:** submission-ready report PDF, demo video, and final release validation on `milestone/08-rapport-and-final-release`.
-- [ ] `rapport/rapport.pdf` (2-3 pages) compiled and verified
-- [ ] Demo video (90-120s, audio) recorded/hosted online + URI in report
-- [ ] `docker compose up --build` verified on Docker host
-- [ ] Final CI green + release checklist evidence
+- [x] `rapport/rapport.pdf` (2-3 pages) compiled and verified
+- [ ] Demo video (90-120s, audio) recorded/hosted online + URI pasted in `rapport/rapport.tex` & recompiled
+- [ ] `docker compose up --build` verified on Docker host (Dockerfile + `.dockerignore` + compose volume ready)
+- [x] Final verification & release checklist updated (`npm run verify`, `lint`, `tsc`, `test`, `build`)
 
 ## Process / traceability (teacher review)
 

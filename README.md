@@ -12,7 +12,7 @@ Built as part of the **Human-AI Co-development** course project (ENSIM / Le Mans
 
 - Milestone tracking: [`milestones/`](milestones/README.md) (one file & one branch per milestone)
 - Roadmap summary: [`ROADMAP.md`](ROADMAP.md)
-- Current state: **M1–M7 done, M8 in progress** (rapport PDF, demo video URI, final release)
+- Current state: **M1–M8 complete** (demo video recording & URI insertion before final submission)
 
 ## Getting started
 

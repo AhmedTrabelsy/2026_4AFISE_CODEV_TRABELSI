@@ -135,8 +135,10 @@ This section is maintained by the Doc Agent and updated as the Domain Agent and 
 | **M2: Domain Core** | Entity system, time/season engine | ✅ Done | Domain types (`types.ts`), immutable pure engine (`engine.ts`), day/season advancement, crop varieties, 3 fields initial farm |
 | **M3: Simulation Logic** | Crop growth, livestock, soil, weather | ✅ Done | Nitrogen cycle, organic matter, water system, rotational grazing + overgrazing, weather events (frost/heatwave/heavy rain/drought), biodiversity, carbon sequestration; 51/51 Vitest tests passing |
 | **M4: Player Interaction** | Canvas UI, controls, dashboard | ✅ Done | Redesigned farm dashboard: top bar (season/day/year, weather, treasury), 4-score gauges + field inspector, interactive top-down Canvas with selectable plots (crops, cover crops, hedgerows, livestock), and controls for next day, plant, harvest, irrigate, fertilize (chemical/organic), cover crop, hedgerow, move paddock, with toast feedback. Deferred to M5: purchasing/shop and seed-bank unlock UI |
-| **M5: Gamification** | 4-score system, missions, seed bank | Done | Treasury guards, purchases (irrigation/livestock), missions, seed-bank progression, win/lose + endgame overlay/restart; 64/64 deterministic tests |
-| **M6: Polish & Report** | Multi-user save, onboarding, polish, Docker, rapport/video | In progress | Planned (issues #23-#25): server-side profiles+saves (API+cookie session, JSON `data/` volume), title/story/character/setup/guide onboarding, autosave+continue, Docker persistence, final QA/report/video |
+| **M5: Gamification** | 4-score system, missions, seed bank | ✅ Done | Treasury guards, purchases (irrigation/livestock), missions, seed-bank progression, win/lose + endgame overlay/restart; 64/64 deterministic tests |
+| **M6: Multi-user Save & Onboarding** | Multi-user profiles, saves, onboarding, guide | ✅ Done | Server-side profiles + cookie session + JSON saves (`isFarm` & `PATCH /api/profiles` synced), StartScreen, GuideOverlay, storage tests (67/67 total) |
+| **M7: Repo Compliance & Docker** | Traceability, OpenCode config, Docker & CI hygiene | ✅ Done | `milestones/01..08`, `AGENTS.md`, `opencode.json`, `.dockerignore`, `.env.example`, `scripts/verify-repo.mjs`, strict build |
+| **M8: Rapport & Final Release** | Report PDF, demo video URI, final verification | ✅ Done *(video URI pending)* | `rapport/rapport.tex` & `rapport/rapport.pdf` compiled; awaiting student demo video URL |
 
 ### Implementation Snapshot (current)
 
@@ -146,5 +148,5 @@ This section is maintained by the Doc Agent and updated as the Domain Agent and 
 - **Fields:** 3 starting parcels with independent soil state (nitrogen, organic matter, pH, compaction, moisture, carbon).
 - **Equipment:** tractor & seeder (owned), irrigation purchasable; livestock purchasable.
 - **UI (M4+M5 done):** farm dashboard (top bar, 4-score gauges, field inspector, interactive Canvas), action dock, purchases, objectives/missions panel, season progress, endgame overlay + restart. Tailwind loaded through root layout (`src/app/layout.tsx`).
-- **M6 (planned, tracked as GitHub issues #23-#25):** multi-user profiles + server-side save/load (API/cookie session, `data/` JSON persistence), onboarding (title/story, character, initial settings, guide), Docker volume persistence + QA polish.
-- **Tests:** 64 deterministic Vitest tests covering farm creation, season advance, planting/harvest, N/OM/water/weather, grazing, biodiversity, carbon, player actions, economy/guards, missions, and win/lose rules.
+- **M6–M8 (Multi-user, Compliance, Rapport):** server-side profiles + cookie session + isolated JSON saves (`src/app/api/*`, `src/lib/server/*`), onboarding/NPCs/guide (`StartScreen`, `GuideOverlay`), `milestones/01..08`, `AGENTS.md`, `opencode.json`, `.dockerignore`, `scripts/verify-repo.mjs`, and compiled `rapport/rapport.pdf`.
+- **Tests:** 67 deterministic Vitest tests (64 simulation engine tests + 3 server storage/isolation tests).

@@ -54,11 +54,15 @@ if (!fs.existsSync(milestonesDir)) {
   if (!milestoneFiles.includes('README.md')) {
     errors.push('Missing milestones/README.md')
   }
-  for (const prefix of ['01-', '02-', '03-', '04-', '05-', '06-', '07-']) {
+  for (const prefix of ['01-', '02-', '03-', '04-', '05-', '06-', '07-', '08-']) {
     if (!milestoneFiles.some((f) => f.startsWith(prefix) && f.endsWith('.md'))) {
       errors.push(`Missing milestone file starting with ${prefix} in milestones/`)
     }
   }
+}
+
+if (!fs.existsSync(path.join(root, 'rapport', 'rapport.pdf'))) {
+  errors.push('Missing compiled report: rapport/rapport.pdf')
 }
 
 // 3. Clean Architecture & Determinism in simulation domain layer
