@@ -36,3 +36,10 @@ Input:  "plantCrop should throw when season incompatible"
 Output:  it('should throw when planting incompatible crop', ...)
 Verify:  npm test passes, error message matches expected
 ```
+
+
+## Project-specific checks
+- [ ] Cover regression tests for reported bugs (e.g., save payload shape/validation)
+- [ ] Keep tests independent of network/time/randomness
+- [ ] Prefer Vitest for simulation logic; add UI/API tests only when they give clear value
+

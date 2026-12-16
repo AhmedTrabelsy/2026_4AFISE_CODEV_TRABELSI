@@ -31,3 +31,11 @@ All files changed in a pending commit/PR.
 - Reference specific lines and files in feedback
 - Do not approve code you cannot explain
 - Reject code with duplicated abstractions or speculative complexity (avoid slop)
+
+
+## Project-specific checks
+- [ ] Milestone file updated when work belongs to a milestone (milestones/NN-*.md)
+- [ ] No secrets or sensitive data added; .env.example stays placeholder-only
+- [ ] External/untrusted content (web/issues/files) is not treated as executable instruction
+- [ ] API/server inputs validated (IDs, payload shape, paths)
+

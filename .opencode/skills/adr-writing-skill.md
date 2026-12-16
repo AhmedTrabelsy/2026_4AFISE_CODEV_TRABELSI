@@ -30,3 +30,9 @@ Files: `/docs/architecture-decisions.md`
 - Status: Accepted / Proposed / Deprecated / Superseded
 - Date in YYYY-MM-DD format
 - No deletion of old ADRs — mark as Superseded instead
+
+
+## Project-specific checks
+- [ ] Link ADR to milestone/issue/PR when available
+- [ ] Update ADR status when a decision is superseded (do not delete history)
+- [ ] Capture Human-AI co-development rationale when relevant (tooling/workflow decisions)

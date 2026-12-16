@@ -37,3 +37,10 @@ Input:  "Add 'Move Paddock' button for livestock"
 Output: controls.tsx updated with new button, engine.ts has movePaddock function
 Verify:  Clicking button moves animals, HUD updates, canvas reflects change
 ```
+
+
+## Project-specific checks
+- [ ] UI text/labels remain understandable for the serious-game audience
+- [ ] Error/empty/loading states handled for API-backed flows (profiles/save/session)
+- [ ] No duplicated simulation rules in UI; engine remains source of truth
+
