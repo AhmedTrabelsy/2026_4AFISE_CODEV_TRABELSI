@@ -89,7 +89,3 @@ Open http://localhost:3000
 ## 👤 Author
 
 **Ahmed TRABELSI** ” Solo developer
-
-## 📧 Teacher Access
-
-GitHub user `manumoi` has been invited with read access to this repository.
