@@ -17,7 +17,7 @@ This folder is the **teacher-required milestone traceability** for the project.
 | 05 | Gamification | *(historical on `main`)* | Done | [05-gamification.md](05-gamification.md) |
 | 06 | Multi-user Save & Onboarding | `milestone/06-multi-user-save-onboarding` | Done | [06-multi-user-save-onboarding.md](06-multi-user-save-onboarding.md) |
 | 07 | Repo Compliance & Docker | `milestone/07-repo-compliance-and-docker` | Done | [07-repo-compliance-and-docker.md](07-repo-compliance-and-docker.md) |
-| 08 | Rapport & Final Release | `milestone/08-rapport-and-final-release` | Planned | [08-rapport-and-final-release.md](08-rapport-and-final-release.md) |
+| 08 | Rapport & Final Release | `milestone/08-rapport-and-final-release` | Done *(video URI pending)* | [08-rapport-and-final-release.md](08-rapport-and-final-release.md) |
 
 ## Process correction (important)
 

@@ -1,0 +1,164 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath}
+\usepackage{textcomp}
+\usepackage[margin=1.45cm,top=1.3cm,bottom=1.35cm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\definecolor{leaf}{HTML}{1F6F43}
+\definecolor{soil}{HTML}{8B5A2B}
+\definecolor{accent}{HTML}{0F4C5C}
+\definecolor{boxbg}{HTML}{F4F8F5}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  urlcolor=accent,
+  pdftitle={Terre et Troupeau - Rapport de Projet Human-AI Co-development},
+  pdfauthor={Ahmed TRABELSI}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{gray}{Terre \& Troupeau — Serious Game (Agriculture \& Élevage)}}
+\rhead{\small\textcolor{gray}{ENSIM 4A FISE · 2026}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{nosep,leftmargin=1.2em,itemsep=0.5pt}
+
+\begin{document}
+
+% En-tête compact
+\begin{center}
+  {\Large\textbf{\textcolor{leaf}{Terre \& Troupeau — Regenerative Farm Steward}}}\\[3pt]
+  {\small Rapport de projet \textit{Human--AI Co-development} · ENSIM / Le Mans Université (2026)}\\
+  {\small \textbf{Auteur :} Ahmed TRABELSI (solo) \quad|\quad \textbf{Dépôt :} \texttt{2026\_4AFISE\_CODEV\_TRABELSI} \quad|\quad \textbf{Harnais :} OpenCode}
+\end{center}
+
+\vspace{2pt}
+\noindent\fcolorbox{leaf}{boxbg}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+    \textbf{\textcolor{leaf}{Vidéo de démonstration (90--120 s, explications audio) :}}\\[2pt]
+    \textbf{URI :} \texttt{[À compléter avec l'URL publique (YouTube / Vimeo / hébergement en ligne) avant soumission]}\\[1pt]
+    {\footnotesize Script préparé dans \texttt{/rapport/video-script-outline.md} (couvre plantation, avance du temps, récolte, arbitrages des 4 scores et météo).}
+  }%
+}
+\vspace{4pt}
+
+\section{Règles du jeu sérieux}
+
+\textbf{Terre \& Troupeau} est un jeu sérieux de simulation et de gestion 2D en vue de dessus portant sur le domaine \textit{Agriculture et élevage}. Le joueur reprend une exploitation familiale en déclin (sols fatigués, biodiversité fragile, trésorerie tendue) et doit la transformer en ferme régénérative viable sur \textbf{8 ans (32 saisons de 30 jours)}.
+
+\begin{itemize}
+  \item \textbf{Profils et mise en place :} avant de jouer, l'utilisateur crée ou sélectionne un profil local (sauvegarde serveur isolée par session cookie \texttt{tt\_profile}), choisit un nom de ferme, un profil de personnage (\textit{Maraîcher·e}, \textit{Éleveur·se}, \textit{Polyculteur·se}) et une difficulté fixant la trésorerie initiale (\textit{Facile} 8\,000\,\texteuro, \textit{Normal} 5\,000\,\texteuro, \textit{Difficile} 3\,000\,\texteuro).
+  \item \textbf{Condition de victoire :} atteindre au moins \textbf{32 saisons} avec une trésorerie strictement positive et les \textbf{4 indicateurs supérieurs à 60/100} simultanément.
+  \item \textbf{Conditions de défaite (Game Over) :} faillite durable (trésorerie $< 0$ pendant 3 fins de saison consécutives), stérilité des sols (santé moyenne $< 20$ pendant 2 fins de saison consécutives), ou effondrement écologique immédiat (biodiversité $< 10$).
+  \item \textbf{Progression et dimension fantaisiste limitée :} 5 missions progressives débloquent des variétés dans la banque de graines (blé initial, puis légumineuse, maïs, colza). Conformément à l'énoncé, la banque de graines d'héritage reste ancrée dans des traits agronomiques réels.
+\end{itemize}
+
+\section{Contrôles et mécanismes d'interaction}
+
+L'application web (Next.js App Router + React + Tailwind + HTML5 Canvas) sépare la visualisation spatiale 2D du pilotage tactique :
+
+\begin{itemize}
+  \item \textbf{Carte 2D interactive (Canvas) :} affiche en vue de dessus les 3 parcelles, l'état visuel du sol, les cultures et leur progression, les couverts végétaux, les haies en bordure et la présence du troupeau. Cliquer sur une parcelle la sélectionne.
+  \item \textbf{HUD et inspecteur de parcelle :} la barre supérieure indique la saison, le jour ($1\dots30$), l'année, l'aléa météo actif, l'état de sauvegarde automatique et la trésorerie. Le panneau gauche affiche les 4 jauges de score, le cheptel/matériel, la chimie détaillée de la parcelle sélectionnée (N, MO, humidité, compactage, carbone, pH) et les missions.
+  \item \textbf{Actions du joueur (panneau droit) :}
+    \begin{itemize}
+      \item \textit{Temps :} \texttt{Jour suivant} fait progresser la simulation journalière (croissance, cycles biogéochimiques, météo, changement de saison).
+      \item \textit{Cultures :} \texttt{Planter} (100\,\texteuro{}, vérifie saison compatible et graine débloquée) et \texttt{Récolter} (disponible à 100\,\% de croissance, génère du revenu selon rendement, santé et surface).
+      \item \textit{Gestion des sols et haies :} \texttt{Irriguer} (30\,\texteuro{}, requiert matériel), \texttt{Engrais chimique} (80\,\texteuro{}, +15 N mais $-4$ biodiversité), \texttt{Engrais organique} (120\,\texteuro{}, +8 N et +3 MO), \texttt{Semer/Retirer couvert}, \texttt{Planter haie}.
+      \item \textit{Élevage et investissements :} achat du système d'irrigation (500\,\texteuro{}), achat de bovins (2 pour 300\,\texteuro{}) ou d'ovins (5 pour 300\,\texteuro{}), et \texttt{Déplacer le troupeau} entre parcelles (pâturage tournant).
+    \end{itemize}
+  \item \textbf{Accompagnement et persistance :} écran d'accueil narratif avec conseillers PNJ (agronome et vétérinaire), guide modale réouvrable (\texttt{? Guide}), notifications contextuelles et sauvegarde automatique serveur (JSON sous \texttt{data/}, volume Docker).
+\end{itemize}
+
+\section{Modélisation du domaine}
+
+Le cœur métier (\texttt{src/lib/simulation/}) est écrit en TypeScript pur, déterministe (aucun \texttt{Math.random()} ni \texttt{Date.now()}) et immuable (\texttt{Farm -> Farm}).
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{3.4cm}p{13.5cm}@{}}
+\toprule
+\textbf{Entité} & \textbf{Rôle et attributs principaux} \\
+\midrule
+\texttt{Farm} & Exploitation globale : trésorerie (\texteuro), saison/jour/année, parcelles, cheptel, équipements, banque de graines, météo active, statut et état des missions. \\
+\texttt{Field} / \texttt{SoilState} & Parcelle (5\,ha) possédant son propre sol : \texttt{nitrogen}, \texttt{organicMatter}, \texttt{pH} ($3.0$--$10.0$), \texttt{compaction}, \texttt{moisture}, \texttt{carbon}, \texttt{biodiversityIndex}, haie, couvert et historique cultural. \\
+\texttt{CropVariety} /\newline \texttt{CropInstance} & Blé, maïs, légumineuse et colza avec durée de croissance, besoins N/eau, fixation d'azote (légumineuse), tolérances gel/chaleur, rendement/ha, prix et fenêtres saisonnières. \\
+\texttt{Animal} & Troupeau (espèce, effectif, santé, \texttt{currentPaddock}, \texttt{daysInPaddock}) produisant du fumier mais provoquant un surpâturage au-delà de 5 jours sur la même parcelle. \\
+\texttt{Equipment} & Tracteur, semeuse et irrigation (possession, carburant, compactage, coût d'entretien saisonnier). \\
+\texttt{WeatherEvent} & Épisodes saisonniers déterministes (\textit{gel}, \textit{canicule}, \textit{forte pluie}, \textit{sécheresse}) à sévérité et durée bornées. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Processus et contraintes modélisés :} chaque avancée journalière combine la croissance (limitée par stress hydrique et déficit azoté), le cycle de l'azote (minéralisation de la matière organique, fixation par les légumineuses, lessivage par fortes pluies), la dynamique de la matière organique (résidus de récolte, couverts végétaux, oxydation par sol nu ou labour), la rétention d'eau liée à l'humus, le pâturage rotatif, l'effet des monocultures/rotations sur la biodiversité et la séquestration du carbone. Les contraintes réelles encadrent l'action : fenêtres de semis saisonnières, garde-fous de trésorerie, équipements requis et dégradation rapide en cas de surpâturage.
+
+\section{Système de score et arbitrages}
+
+Le serious game repose sur \textbf{quatre scores (0--100)} calculés de manière déterministe dans \texttt{calculateScores(farm)} :
+
+\begin{itemize}
+  \item \textbf{Profit :} $\mathrm{clamp}(0, 100, (\textnormal{trésorerie} - 5000) / 10000 \times 100)$ — mesure la viabilité économique par rapport à l'objectif financier.
+  \item \textbf{Santé des sols :} moyenne par parcelle de $0.3\,\text{N} + 0.3\,\text{MO} + 0.2\,(100 - \text{compactage}) + 0.2\,(100 - \frac{|\text{pH}-6.5|}{3.5}\cdot 20)$.
+  \item \textbf{Biodiversité :} moyenne des indices \texttt{biodiversityIndex} des parcelles (récompensant rotation, haies et couverts ; pénalisant monoculture, engrais chimiques et surpâturage).
+  \item \textbf{Carbone :} moyenne de \texttt{soil.carbon} des parcelles (augmenté par couverts végétaux et matière organique, diminué par sol nu, labour et surpâturage).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Pratique / Décision} & \textbf{Profit} & \textbf{Santé du sol} & \textbf{Biodiversité} & \textbf{Carbone} \\
+\midrule
+Monoculture + engrais chimique & $\uparrow$ (court terme) & $\downarrow$ & $\downarrow\downarrow$ & $\downarrow$ \\
+Rotation avec légumineuse & $\uparrow$ (moyen terme) & $\uparrow$ & $\uparrow$ & $\uparrow$ \\
+Couvert végétal \& haies & $\downarrow$ (coût immédiat) & $\uparrow\uparrow$ & $\uparrow\uparrow$ & $\uparrow\uparrow$ \\
+Pâturage tournant (vs surpâturage) & $\leftrightarrow$ (vs $\downarrow$ santé) & $\uparrow$ (vs $\downarrow\downarrow$) & $\uparrow$ (vs $\downarrow\downarrow$) & $\uparrow$ (vs $\downarrow\downarrow$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Co-développement Humain--IA intégré au repository}
+
+L'architecture et l'outillage du dépôt rendent explicite, traçable et reproductible la démarche de co-développement enseignée en CM/TD (harnais \textbf{OpenCode uniquement}, aucune trace de \texttt{claude.md} ni d'autre harnais) :
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=0.9cm and 1.1cm,
+  box/.style={draw=leaf,rounded corners=3pt,fill=boxbg,align=center,font=\footnotesize,inner sep=4pt,minimum width=2.8cm},
+  arr/.style={->,>=Stealth,thick,color=accent}
+]
+  \node[box] (spec) {\textbf{Spécifications}\\ \texttt{PRD.md}, \texttt{docs/*}\\ (domaine, scores, ADRs)};
+  \node[box,right=of spec] (agent) {\textbf{Gouvernance IA}\\ \texttt{AGENTS.md}, \texttt{opencode.json}\\ \texttt{.opencode/} (équipe, skills)};
+  \node[box,right=of agent] (mile) {\textbf{Itérations}\\ \texttt{milestones/01..08}\\ 1 branche = 1 jalon};
+  \node[box,right=of mile] (qa) {\textbf{Vérification}\\ \texttt{npm run verify}, Vitest\\ Lint/TS, CI, Docker};
+  \draw[arr] (spec) -- (agent);
+  \draw[arr] (agent) -- (mile);
+  \draw[arr] (mile) -- (qa);
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+  \item \textbf{Ingénierie du harnais et du contexte :} \texttt{AGENTS.md} et \texttt{opencode.json} à la racine pointent vers \texttt{.opencode/}, qui centralise la constitution d'équipe (\texttt{agent-team.md}, distinguant Lead, Domain, Frontend, QA et Doc Agents — les rôles papier inactifs ayant été explicitement retirés), 11 \textit{skills} réutilisables (dont \textit{context-engineering}, \textit{milestone-traceability}, \textit{security-prompt-injection}), les boucles d'ingénierie et les rapports de validation.
+  \item \textbf{Architecture logicielle et décisions tracées :} 11 \textit{Architecture Decision Records} (dans \texttt{docs/}) justifient Next.js, HTML5 Canvas, la Clean Architecture (\texttt{simulation} $\leftarrow$ \texttt{components} $\leftarrow$ \texttt{app}), Docker Compose, l'état immuable, le patron \textit{Deep Module} (Ousterhout) et l'orthogonalité.
+  \item \textbf{Traçabilité itérative par jalons et branches :} le dossier \texttt{milestones/} documente chaque jalon (\texttt{01-foundation.md} à \texttt{08-rapport-and-final-release.md}) avec objectifs, livrables, critères d'acceptation et résultats de validation. Les écarts initiaux (M1--M5 sur \texttt{main}, branche mixte M6) ont été documentés honnêtement dans \texttt{milestones/README.md} et corrigés par la règle stricte \textbf{1 branche synchronisée par jalon} (branches \texttt{milestone/06-*}, \texttt{milestone/07-*}, \texttt{milestone/08-*} fusionnées avec \texttt{--no-ff}).
+  \item \textbf{Contrôles déterministes automatisés :} \texttt{scripts/verify-repo.mjs} (\texttt{npm run verify}) vérifie l'absence de \texttt{claude.md}, la complétude des jalons et la pureté/déterminisme du moteur. La suite Vitest exécute \textbf{67 tests déterministes} (64 simulation + 3 persistance serveur), complétés par \texttt{next lint}, \texttt{tsc --noEmit}, le build Next.js strict et la configuration Docker (\texttt{Dockerfile}, \texttt{.dockerignore}, \texttt{docker-compose.yml}).
+\end{itemize}
+
+\end{document}

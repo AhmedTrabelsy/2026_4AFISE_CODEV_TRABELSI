@@ -67,4 +67,6 @@ Final quality gate before any `git push` to GitHub. The Lead completes this chec
 
 | Date | Commit | Milestone | Decision | Approved by |
 |------|--------|-----------|----------|-------------|
-| | | | | |
+| 2026-12-16 | `milestone/06-multi-user-save-onboarding` | M6 | Approved & merged | Lead + QA (67/67 tests + live API smoke) |
+| 2026-12-16 | `milestone/07-repo-compliance-and-docker` | M7 | Approved & merged | Lead (`npm run verify` + strict build) |
+| 2026-12-16 | `milestone/08-rapport-and-final-release` | M8 | Approved (awaiting video URI) | Lead (`rapport.pdf` + full suite green) |
