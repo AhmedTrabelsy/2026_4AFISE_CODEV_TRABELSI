@@ -238,18 +238,28 @@ export default function Home() {
     try {
       setBusy(true)
       setScreenError(null)
-      const nextFarm = createInitialFarm(data.farmName.trim() || selectedProfile.farmName || 'Ma ferme', {
+      const nextFarmName = data.farmName.trim() || selectedProfile.farmName || 'Ma ferme'
+      const updated = await readJson<{ profile: UserProfile }>(await fetch('/api/profiles', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          farmName: nextFarmName,
+          characterId: data.characterId,
+          difficulty: data.difficulty,
+        }),
+      }))
+      setSelectedProfile(updated.profile)
+      setProfiles(await loadProfiles())
+      const nextFarm = createInitialFarm(nextFarmName, {
         startingTreasury: startingTreasury(data.difficulty),
       })
-      // Keep local profile metadata in sync for display; server profile keeps original fields.
-      setSelectedProfile({ ...selectedProfile, farmName: data.farmName.trim() || selectedProfile.farmName, characterId: data.characterId, difficulty: data.difficulty })
       await startGameWithFarm(nextFarm, 'Nouvelle partie créée')
     } catch (e) {
       setScreenError(e instanceof Error ? e.message : 'Impossible de créer la partie')
     } finally {
       setBusy(false)
     }
-  }, [selectedProfile, startGameWithFarm])
+  }, [selectedProfile, loadProfiles, startGameWithFarm])
 
   const handleContinue = useCallback(async () => {
     if (!savedFarm) return
